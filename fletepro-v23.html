@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FletePro" />
+  <title>FletePro — Cotizador y Control de Fletes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { slatebg: '#020617', cardbg: '#0f172a', accent: '#10b981' }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-color: #020617; color: #f8fafc; overflow-x: hidden; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; }
+    .interactive-card { transition: border-color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease; }
+    .interactive-card:hover { border-color: rgba(16, 185, 129, 0.35); box-shadow: 0 10px 25px -12px rgba(16, 185, 129, 0.14); }
+    .press-btn { transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease; }
+    .press-btn:active { transform: scale(0.97); }
+    @keyframes tabFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .tab-enter { animation: tabFadeIn 0.2s ease-out; }
+  </style>
+</head>
+<body class="min-h-screen bg-slatebg text-slate-100 pb-24">
+
+  <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-slate-800 px-4 py-2.5">
+    <div class="max-w-xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0 flex-1">
+        <div class="w-14 h-11 rounded-2xl bg-gradient-to-br from-emerald-500/20 via-emerald-500/10 to-slate-900 border border-emerald-500/40 flex items-center justify-center text-emerald-300 shrink-0 shadow-inner">
+          <svg viewBox="0 0 64 40" class="w-11 h-8 overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Plataforma con barandas estilo 350 -->
+            <rect x="3" y="16" width="33" height="11" rx="2" stroke="currentColor" stroke-width="2.2" fill="#064e3b" fill-opacity="0.45"/>
+            <line x1="9" y1="16" x2="9" y2="27" stroke="currentColor" stroke-width="1.6" opacity="0.85"/>
+            <line x1="16" y1="16" x2="16" y2="27" stroke="currentColor" stroke-width="1.6" opacity="0.85"/>
+            <line x1="23" y1="16" x2="23" y2="27" stroke="currentColor" stroke-width="1.6" opacity="0.85"/>
+            <line x1="30" y1="16" x2="30" y2="27" stroke="currentColor" stroke-width="1.6" opacity="0.85"/>
+            <line x1="2" y1="28" x2="58" y2="28" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Cabina frontal -->
+            <path d="M36 11H49L56 18V28H36V11Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" fill="#10b981" fill-opacity="0.18"/>
+            <path d="M40 14H48L52.5 18.5H40V14Z" fill="currentColor" fill-opacity="0.35"/>
+            <!-- Ruedas -->
+            <circle cx="15" cy="31" r="5" fill="#020617" stroke="currentColor" stroke-width="2.2"/>
+            <circle cx="15" cy="31" r="1.7" fill="currentColor"/>
+            <circle cx="48" cy="31" r="5" fill="#020617" stroke="currentColor" stroke-width="2.2"/>
+            <circle cx="48" cy="31" r="1.7" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h1 id="header-business-name" class="text-xl sm:text-2xl font-black tracking-tight text-white leading-none truncate">FletePro</h1>
+          <p id="header-subtitle" class="text-[11px] font-medium text-emerald-300/80 mt-1 truncate">Camión 350 · Salida: Mérida</p>
+        </div>
+      </div>
+      <button type="button" onclick="openQuickRates()" class="press-btn px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-emerald-300 flex items-center gap-1.5 shrink-0">
+        <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+        <span>Tarifas</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="toast-box" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden w-[90%] max-w-md pointer-events-none">
+    <div id="toast-inner" class="bg-emerald-600 text-white text-sm font-semibold px-4 py-3 rounded-2xl shadow-xl border border-emerald-400/30 flex items-center justify-center gap-2 text-center"></div>
+  </div>
+
+  <main class="max-w-xl mx-auto px-4 pt-4 space-y-4">
+
+    <section id="tab-cotizar" class="tab-enter space-y-4">
+      <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 space-y-3 interactive-card">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Unidad / Vehículo</span>
+          <span id="badge-vehicle-profile" class="text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full">Camión 350 · $1.50/km</span>
+        </div>
+        <div id="vehicle-type-buttons" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button type="button" id="veh-camioneta" onclick="selectVehicleType('camioneta')" class="p-2.5 rounded-xl border text-left transition bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700">
+            <div class="text-xs font-bold">Camioneta</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Pick-up · ~1.5 t</div>
+          </button>
+          <button type="button" id="veh-350" onclick="selectVehicleType('350')" class="p-2.5 rounded-xl border text-left transition bg-emerald-500/15 border-emerald-500 text-white">
+            <div class="text-xs font-bold">Camión 350</div>
+            <div class="text-[10px] text-slate-300 mt-0.5">Plataforma · ~4 t</div>
+          </button>
+          <button type="button" id="veh-mediano" onclick="selectVehicleType('mediano')" class="p-2.5 rounded-xl border text-left transition bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700">
+            <div class="text-xs font-bold">Camión 750+</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Mediano · ~8–12 t</div>
+          </button>
+          <button type="button" id="veh-gandola" onclick="selectVehicleType('gandola')" class="p-2.5 rounded-xl border text-left transition bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700">
+            <div class="text-xs font-bold">Gandola</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Carga pesada · ~30 t</div>
+          </button>
+        </div>
+
+      </div>
+
+      <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 space-y-4 interactive-card">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold text-white flex items-center gap-2">
+            <i data-lucide="route" class="w-4 h-4 text-emerald-400"></i>
+            Datos del flete
+          </h2>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="openRouteInGoogleMaps('preview')" class="press-btn px-2.5 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 text-xs font-bold flex items-center gap-1 shrink-0" title="Ver vista previa de la ruta">
+              <i data-lucide="map" class="w-3.5 h-3.5"></i>
+              <span>Ver ruta</span>
+            </button>
+            <button type="button" onclick="openRouteInGoogleMaps('start')" class="press-btn px-2.5 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/50 text-emerald-300 text-xs font-extrabold flex items-center gap-1 shrink-0" title="Abrir trayecto listo para iniciar en Maps">
+              <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+              <span>Iniciar viaje</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="route-telemetry-strip" class="rounded-xl bg-slate-900/90 border border-slate-800/90 px-3 py-2 flex items-center justify-between gap-2 text-[11px]">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+            <span id="route-live-label" class="font-semibold text-slate-200 truncate">Mérida → Destino · 160 km ida/vuelta</span>
+          </div>
+          <span id="route-live-fuel" class="font-bold text-sky-300 shrink-0">~45.7 L comb.</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1">Origen</label>
+            <input id="quote-origin" type="text" value="Mérida" oninput="syncOriginFromQuote(this.value)" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1">Destino</label>
+            <input id="quote-destination" type="text" placeholder="Ej. La Azulita / Caracas" oninput="autoFillKmFromDestination(); recalculateQuote();" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1">Km ida (aprox.)</label>
+            <input id="quote-km" type="number" min="1" step="1" value="80" oninput="recalculateQuote();" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-emerald-500" />
+            <p id="km-hint" class="text-[10px] text-emerald-400/80 mt-1 hidden">Base sugerida (editable)</p>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1">Peajes (total)</label>
+            <input id="quote-tolls-count" type="number" min="0" step="1" value="1" oninput="recalculateQuote()" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1">Ayudantes</label>
+            <input id="quote-helpers" type="number" min="0" step="1" value="0" oninput="recalculateQuote()" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1">Días viaje</label>
+            <input id="quote-days" type="number" min="1" step="1" value="1" oninput="recalculateQuote()" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1">Pago chofer ($)</label>
+            <input id="quote-driver-pay" type="number" min="0" step="1" value="0" oninput="recalculateQuote()" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-emerald-500" />
+            <p class="text-[10px] text-slate-500 mt-1">0 = si conduces tú o no aplica</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-1 border-t border-slate-800/80">
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1">Noches hospedaje</label>
+            <input id="quote-lodging-nights" type="number" min="0" step="1" value="0" oninput="recalculateQuote()" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-emerald-500" />
+            <p class="text-[10px] text-slate-500 mt-1">0 = no suma ni resta</p>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1">Ref. hospedaje / noche ($)</label>
+            <input id="quote-lodging-rate" type="number" min="0" step="1" value="40" oninput="recalculateQuote()" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-emerald-500" />
+            <p id="lodging-subtotal-hint" class="text-[10px] text-slate-400 mt-1">No aplica (0 noches)</p>
+          </div>
+        </div>
+
+        <div class="pt-1 space-y-2.5 border-t border-slate-800/80">
+          <div class="flex items-center justify-between gap-2 pt-2">
+            <span class="text-xs font-semibold text-slate-300">Monto a cobrar al cliente</span>
+            <div class="inline-flex rounded-xl bg-slate-900 p-1 border border-slate-800">
+              <button type="button" id="mode-calc" onclick="setPriceMode('calc')" class="px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition">Calculado</button>
+              <button type="button" id="mode-custom" onclick="setPriceMode('custom')" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">Acordado</button>
+            </div>
+          </div>
+
+          <div id="custom-price-box" class="hidden">
+            <label class="block text-xs font-medium text-amber-300 mb-1">Precio acordado con el cliente ($)</label>
+            <input id="quote-custom-price" type="number" min="0" step="1" value="300" oninput="recalculateQuote()" class="w-full rounded-xl bg-slate-900 border border-amber-500/50 px-3.5 py-2.5 text-base font-extrabold text-amber-300 focus:outline-none" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1">Cliente (opcional)</label>
+              <input id="quote-client" type="text" placeholder="Ej. Ferretería Central" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1">Detalle de carga (opcional)</label>
+              <input id="quote-cargo" type="text" placeholder="Ej. Materiales / Mudanza" oninput="recalculateQuote()" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-500" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 space-y-4 interactive-card">
+        <div class="flex items-end justify-between gap-3 border-b border-slate-800 pb-3">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Presupuesto al cliente</p>
+            <p id="out-client-total" class="text-3xl font-extrabold text-white mt-0.5">$120.00</p>
+          </div>
+          <div class="text-right">
+            <p class="text-xs text-slate-400">Ganancia neta est.</p>
+            <p id="out-net-profit" class="text-xl font-extrabold text-emerald-400">$0.00</p>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-slate-900/90 border border-slate-800 px-3 py-2.5 space-y-2">
+          <div class="flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <label for="quote-exchange-rate" class="text-xs font-semibold text-sky-300 block">Tasa BCV del día (Bs / USD)</label>
+              <p id="bcv-status-text" class="text-[10px] text-slate-400 truncate">Manual/local · Toca consultar para actualizar</p>
+            </div>
+            <input id="quote-exchange-rate" type="number" min="0.01" step="0.01" value="926.36" oninput="updateLiveExchangeRate(this.value)" class="w-28 rounded-xl bg-slate-950 border border-sky-500/40 px-2.5 py-1.5 text-sm font-extrabold text-sky-300 text-right focus:outline-none focus:border-sky-400 shrink-0" />
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-800/80">
+            <button type="button" id="btn-fetch-bcv" onclick="fetchBCVRate()" class="press-btn px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 text-[11px] font-bold flex items-center gap-1">
+              <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+              <span>Consultar tasa</span>
+            </button>
+            <a href="https://www.bcv.org.ve/" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-slate-400 hover:text-emerald-300 underline flex items-center gap-1">
+              <span>Sitio BCV</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="space-y-2 text-xs">
+          <div class="flex justify-between text-slate-300">
+            <span id="lbl-fuel-detail">Combustible ida y vuelta</span>
+            <span id="out-fuel-cost" class="font-semibold text-rose-300">-$0.00</span>
+          </div>
+          <div class="flex justify-between text-slate-300">
+            <span id="lbl-tolls-detail">Peajes</span>
+            <span id="out-tolls-cost" class="font-semibold text-rose-300">-$0.00</span>
+          </div>
+          <div class="flex justify-between text-slate-300">
+            <span id="lbl-food-detail">Comida</span>
+            <span id="out-food-cost" class="font-semibold text-rose-300">-$0.00</span>
+          </div>
+          <div id="row-lodging-cost" class="hidden flex justify-between text-slate-300">
+            <span id="lbl-lodging-detail">Hospedaje</span>
+            <span id="out-lodging-cost" class="font-semibold text-rose-300">-$0.00</span>
+          </div>
+          <div id="row-helpers-cost" class="hidden flex justify-between text-slate-300">
+            <span id="lbl-helpers-detail">Ayudantes</span>
+            <span id="out-helpers-cost" class="font-semibold text-rose-300">-$0.00</span>
+          </div>
+          <div id="row-driver-cost" class="hidden flex justify-between text-slate-300">
+            <span id="lbl-driver-detail">Pago chofer</span>
+            <span id="out-driver-cost" class="font-semibold text-rose-300">-$0.00</span>
+          </div>
+          <div class="flex justify-between text-slate-300 pt-1 border-t border-slate-800/80">
+            <span id="lbl-maint-detail">Reserva mantenimiento</span>
+            <span id="out-maint-cost" class="font-semibold text-amber-300">-$0.00</span>
+          </div>
+          <div class="flex justify-between text-slate-200 font-bold pt-1 border-t border-slate-800">
+            <span>Ganancia en mano (antes de reserva)</span>
+            <span id="out-gross-profit" class="text-emerald-300">$0.00</span>
+          </div>
+        </div>
+
+        <div id="margin-alert" class="rounded-xl p-3 text-xs font-medium bg-emerald-500/10 border border-emerald-500/30 text-emerald-200 flex items-start gap-2">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+          <span id="margin-alert-text">Buen margen para el viaje.</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" onclick="sendWhatsAppQuote()" class="w-full py-3 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-500/15 transition">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>Enviar WhatsApp</span>
+          </button>
+          <button type="button" onclick="copyWhatsAppQuote()" class="w-full py-3 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-300 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span>Copiar texto</span>
+          </button>
+        </div>
+        <button type="button" onclick="saveTripFromQuote()" class="w-full py-3.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition">
+          <i data-lucide="bookmark-plus" class="w-4 h-4 text-emerald-400"></i>
+          <span>Guardar viaje en historial</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="tab-viajes" class="tab-enter hidden space-y-4">
+      <!-- Resumen simple y directo de ingresos, gastos del camión y balance -->
+      <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 space-y-3 interactive-card">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-400">Control de viajes y camión</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Todo sumado y restado de forma clara</p>
+          </div>
+          <button type="button" onclick="toggleMaintExpenseForm()" class="press-btn px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-extrabold flex items-center gap-1.5 shrink-0">
+            <i data-lucide="wrench" class="w-3.5 h-3.5"></i>
+            <span>+ Gasto camión</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-2.5">
+            <p class="text-[10px] font-semibold text-emerald-400 uppercase">Ingresos (+)</p>
+            <p id="viajes-kpi-income" class="text-sm sm:text-base font-extrabold text-white mt-0.5">$0.00</p>
+          </div>
+          <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-2.5">
+            <p class="text-[10px] font-semibold text-rose-400 uppercase">Gastos camión (-)</p>
+            <p id="viajes-kpi-expenses" class="text-sm sm:text-base font-extrabold text-rose-300 mt-0.5">$0.00</p>
+          </div>
+          <div class="rounded-xl bg-slate-900/90 border border-emerald-500/30 p-2.5">
+            <p class="text-[10px] font-semibold text-sky-300 uppercase">Balance neto</p>
+            <p id="viajes-kpi-balance" class="text-sm sm:text-base font-extrabold text-emerald-300 mt-0.5">$0.00</p>
+          </div>
+        </div>
+
+        <!-- Formulario amigable para gastos del camión / mantenimiento -->
+        <div id="maint-expense-form" class="hidden pt-3 border-t border-slate-800 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <p id="maint-form-title" class="text-xs font-bold text-amber-300">Registrar gasto del camión</p>
+            <button type="button" onclick="cancelMaintEdit()" class="text-[11px] font-semibold text-slate-400 hover:text-white transition">Cancelar</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="maint-desc" type="text" placeholder="Ej. Aceite, cauchos, frenos, repuesto..." class="sm:col-span-2 rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-500" />
+            <input id="maint-amount" type="number" min="0.1" step="0.5" placeholder="Monto $" class="rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-bold text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-500" />
+          </div>
+          <button type="button" id="maint-submit-btn" onclick="saveMaintExpense()" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition">
+            Guardar gasto del camión
+          </button>
+        </div>
+      </div>
+
+      <!-- Selector interno amigable: Viajes vs Gastos del camión -->
+      <div class="grid grid-cols-2 gap-2 bg-cardbg border border-slate-800 p-1.5 rounded-2xl">
+        <button type="button" id="subtab-viajes-list" onclick="setViajesSubtab('trips')" class="py-2 px-3 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950 flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+          <span>Viajes</span>
+        </button>
+        <button type="button" id="subtab-viajes-truck" onclick="setViajesSubtab('truck')" class="py-2 px-3 rounded-xl text-xs font-bold text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="wrench" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span>Gastos camión</span>
+        </button>
+      </div>
+
+      <!-- Vista de Viajes -->
+      <div id="viajes-view-trips" class="space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-bold text-white">Tus viajes</h2>
+          <div class="inline-flex rounded-xl bg-cardbg p-1 border border-slate-800 text-xs">
+            <button type="button" id="filter-all" onclick="setTripFilter('all')" class="px-2.5 py-1 rounded-lg font-bold bg-slate-800 text-white">Todos</button>
+            <button type="button" id="filter-pendiente" onclick="setTripFilter('pendiente')" class="px-2.5 py-1 rounded-lg font-semibold text-slate-400">Pendientes</button>
+            <button type="button" id="filter-pagado" onclick="setTripFilter('pagado')" class="px-2.5 py-1 rounded-lg font-semibold text-slate-400">Pagados</button>
+          </div>
+        </div>
+        <div id="trips-list" class="space-y-3"></div>
+      </div>
+
+      <!-- Vista de Gastos del Camión -->
+      <div id="viajes-view-truck" class="hidden space-y-3">
+        <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Fondo reservado por km</p>
+              <p id="maint-fund-balance" class="text-xl font-extrabold text-white mt-0.5">$0.00</p>
+              <p id="truck-spent-summary" class="text-[11px] text-slate-400 mt-0.5">Gastado en camión: $0.00 · Gastos en viajes: $0.00</p>
+            </div>
+            <button type="button" onclick="toggleMaintExpenseForm()" class="press-btn px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold flex items-center gap-1 shrink-0">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>Añadir</span>
+            </button>
+          </div>
+          <div id="maint-expenses-list" class="space-y-2 pt-2 border-t border-slate-800/80 hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-caja" class="tab-enter hidden space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="bg-cardbg border border-emerald-500/30 rounded-2xl p-4 space-y-1">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Ganancia tras gastos de viaje</p>
+          <p id="caja-gross-trips" class="text-2xl font-extrabold text-white">$0.00</p>
+          <p class="text-[11px] text-slate-400">Cobro de viajes menos combustible, peajes, comida, hospedaje, chofer y ayudantes</p>
+        </div>
+        <div class="bg-cardbg border border-amber-500/30 rounded-2xl p-4 space-y-1">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Guardado para el camión</p>
+          <p id="caja-maint-fund" class="text-2xl font-extrabold text-white">$0.00</p>
+          <p class="text-[11px] text-slate-400">Reserva acumulada por km menos gastos de mantenimiento</p>
+        </div>
+      </div>
+
+      <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-sky-400">Disponible en caja (editable)</p>
+            <p id="caja-available-balance" class="text-2xl font-extrabold text-white mt-0.5">$0.00</p>
+            <p id="caja-adjustments-summary" class="text-[11px] text-slate-400 mt-0.5">Movimientos extra: $0.00</p>
+          </div>
+          <button type="button" onclick="toggleCajaEntryForm()" class="px-3.5 py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 text-xs font-bold flex items-center gap-1.5 transition">
+            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+            <span>Registrar mov.</span>
+          </button>
+        </div>
+
+        <div id="caja-entry-form" class="hidden pt-2 border-t border-slate-800 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <p id="caja-form-title" class="text-xs font-semibold text-sky-300">Nuevo movimiento de caja</p>
+            <button type="button" onclick="cancelCajaEdit()" class="text-[11px] font-semibold text-slate-400 hover:text-white transition">Cancelar</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <select id="caja-entry-type" class="rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-sky-500">
+              <option value="in">Ingreso / abono (+)</option>
+              <option value="out">Salida / gasto (-)</option>
+            </select>
+            <input id="caja-entry-desc" type="text" placeholder="Ej. Retiro personal / Abono" class="sm:col-span-2 rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-500" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="caja-entry-amount" type="number" min="0.1" step="0.5" placeholder="Monto $" class="rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-bold text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-500" />
+            <button type="button" id="caja-submit-btn" onclick="saveCajaEntry()" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs transition">
+              Guardar movimiento
+            </button>
+          </div>
+        </div>
+
+        <div id="caja-entries-list" class="space-y-2 pt-2 border-t border-slate-800/80 hidden"></div>
+      </div>
+
+      <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 space-y-2.5">
+        <h2 class="text-sm font-bold text-white flex items-center gap-2">
+          <i data-lucide="wallet" class="w-4 h-4 text-emerald-400"></i>
+          Relación por viaje guardado
+        </h2>
+        <div id="caja-trips-breakdown" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <section id="tab-resumen" class="tab-enter hidden space-y-4">
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-cardbg border border-slate-800 rounded-2xl p-4">
+          <p class="text-xs text-slate-400">Cobrado / registrado</p>
+          <p id="sum-billed" class="text-xl font-extrabold text-white mt-1">$0.00</p>
+        </div>
+        <div class="bg-cardbg border border-slate-800 rounded-2xl p-4">
+          <p class="text-xs text-slate-400">Ganancia neta est.</p>
+          <p id="sum-profit" class="text-xl font-extrabold text-emerald-400 mt-1">$0.00</p>
+        </div>
+        <div class="bg-cardbg border border-slate-800 rounded-2xl p-4">
+          <p class="text-xs text-slate-400">Viajes guardados</p>
+          <p id="sum-trips-count" class="text-xl font-extrabold text-white mt-1">0</p>
+        </div>
+        <div class="bg-cardbg border border-slate-800 rounded-2xl p-4">
+          <p class="text-xs text-slate-400">Por cobrar</p>
+          <p id="sum-pending" class="text-xl font-extrabold text-amber-300 mt-1">$0.00</p>
+        </div>
+      </div>
+
+      <div id="settings-card" class="bg-cardbg border border-slate-800 rounded-2xl p-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white flex items-center gap-2">
+            <i data-lucide="settings" class="w-4 h-4 text-emerald-400"></i>
+            Parámetros de tu camión y tarifas
+          </h2>
+          <button type="button" onclick="resetDefaultSettings()" class="text-xs font-semibold text-slate-400 hover:text-white underline">
+            Restaurar base
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1">Nombre / marca</label>
+            <input id="cfg-business" type="text" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1">Tipo de vehículo</label>
+            <input id="cfg-vehicle" type="text" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1">Ciudad de salida</label>
+            <input id="cfg-origin" type="text" oninput="syncOriginFromConfig(this.value)" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1">Teléfono WhatsApp</label>
+            <input id="cfg-phone" type="text" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-1 border-t border-slate-800">
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1">Tarifa por km ida ($)</label>
+            <input id="cfg-rate-km" type="number" min="0.1" step="0.05" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-bold text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1">Mínimo viaje corto ($)</label>
+            <input id="cfg-min-short" type="number" min="0" step="5" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-bold text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1">Rendimiento (km por litro)</label>
+            <input id="cfg-km-liter" type="number" min="0.5" step="0.1" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-bold text-white" />
+            <p class="text-[10px] text-slate-500 mt-1">Cuántos km recorre por cada litro de combustible</p>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1">Combustible ($ / litro)</label>
+            <input id="cfg-fuel-price" type="number" min="0.05" step="0.05" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-bold text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1">Costo por peaje ($)</label>
+            <input id="cfg-toll-cost" type="number" min="0" step="0.5" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-bold text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1">Comida / día ($)</label>
+            <input id="cfg-food-day" type="number" min="0" step="1" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-bold text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1">Hospedaje base / noche ($)</label>
+            <input id="cfg-lodging-night" type="number" min="0" step="1" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-bold text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1">Ayudante / día ($)</label>
+            <input id="cfg-helper-cost" type="number" min="0" step="1" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-bold text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1">Pago chofer base ($)</label>
+            <input id="cfg-driver-pay" type="number" min="0" step="1" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-bold text-white" />
+          </div>
+          <div class="col-span-2">
+            <label class="block text-xs font-medium text-slate-400 mb-1">Reserva mantenimiento ($ / km recorrido)</label>
+            <input id="cfg-maint-km" type="number" min="0" step="0.05" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-bold text-white" />
+          </div>
+          <div class="col-span-2">
+            <label class="block text-xs font-medium text-slate-400 mb-1">Tasa BCV (Bs / USD)</label>
+            <input id="cfg-exchange-rate" type="number" min="0.01" step="0.01" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-bold text-sky-300" />
+            <p class="text-[10px] text-slate-500 mt-1">Actualízala cuando cambie la tasa oficial. Se usa para mostrar montos en Bs.</p>
+          </div>
+        </div>
+
+        <button type="button" onclick="saveSettingsFromForm()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition">
+          Guardar cambios
+        </button>
+      </div>
+
+      <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white flex items-center gap-2">
+            <i data-lucide="truck" class="w-4 h-4 text-amber-400"></i>
+            Tarifas por tipo de vehículo
+          </h2>
+          <span class="text-[11px] text-slate-400">$/km, rendimiento y reserva</span>
+        </div>
+        <div id="vehicle-profiles-editor" class="space-y-3"></div>
+        <button type="button" onclick="saveVehicleProfilesFromForm()" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition">
+          Guardar tarifas por vehículo
+        </button>
+      </div>
+
+      <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 space-y-3">
+        <h2 class="text-sm font-bold text-white flex items-center gap-2">
+          <i data-lucide="database" class="w-4 h-4 text-sky-400"></i>
+          Respaldo de datos
+        </h2>
+        <p class="text-xs text-slate-400">Guarda una copia de tus viajes, tarifas y gastos en un archivo JSON para no perder nada si cambias de teléfono o borras caché.</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="exportBackup()" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5 text-sky-400"></i>
+            <span>Exportar JSON</span>
+          </button>
+          <label class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition">
+            <i data-lucide="upload" class="w-3.5 h-3.5 text-emerald-400"></i>
+            <span>Importar JSON</span>
+            <input type="file" accept=".json,application/json" onchange="importBackup(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-slate-900/95 backdrop-blur border-t border-slate-800 px-2 py-2">
+    <div class="max-w-xl mx-auto grid grid-cols-4 gap-1">
+      <button type="button" id="nav-cotizar" onclick="switchTab('cotizar')" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-emerald-400 bg-emerald-500/10 font-bold text-xs transition">
+        <i data-lucide="calculator" class="w-4 h-4 mb-0.5"></i>
+        <span>Cotizar</span>
+      </button>
+      <button type="button" id="nav-viajes" onclick="switchTab('viajes')" class="relative flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-white font-semibold text-xs transition">
+        <i data-lucide="clipboard-list" class="w-4 h-4 mb-0.5"></i>
+        <span>Viajes</span>
+        <span id="nav-trips-badge" class="hidden absolute top-1 right-4 bg-emerald-500 text-slate-950 text-[10px] font-extrabold px-1.5 rounded-full">0</span>
+      </button>
+      <button type="button" id="nav-caja" onclick="switchTab('caja')" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-white font-semibold text-xs transition">
+        <i data-lucide="wallet" class="w-4 h-4 mb-0.5"></i>
+        <span>Caja</span>
+      </button>
+      <button type="button" id="nav-resumen" onclick="switchTab('resumen')" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-white font-semibold text-xs transition">
+        <i data-lucide="pie-chart" class="w-4 h-4 mb-0.5"></i>
+        <span>Resumen</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const STORAGE_KEYS = {
+      settings: 'fletepro_settings_v1',
+      trips: 'fletepro_trips_v1',
+      maintExpenses: 'fletepro_maint_expenses_v1',
+      cajaEntries: 'fletepro_caja_entries_v1'
+    };
+
+    const DEFAULT_VEHICLE_PROFILES = {
+      camioneta: {
+        id: 'camioneta',
+        label: 'Camioneta',
+        ratePerKm: 1.0,
+        minShortTrip: 25,
+        kmPerLiter: 6.5,
+        maintReservePerKm: 0.10,
+        tollCost: 0.50
+      },
+      '350': {
+        id: '350',
+        label: 'Camión 350',
+        ratePerKm: 1.5,
+        minShortTrip: 35,
+        kmPerLiter: 3.5,
+        maintReservePerKm: 0.15,
+        tollCost: 4.85
+      },
+      mediano: {
+        id: 'mediano',
+        label: 'Camión 750+',
+        ratePerKm: 2.3,
+        minShortTrip: 55,
+        kmPerLiter: 2.6,
+        maintReservePerKm: 0.25,
+        tollCost: 6.50
+      },
+      gandola: {
+        id: 'gandola',
+        label: 'Gandola',
+        ratePerKm: 3.8,
+        minShortTrip: 90,
+        kmPerLiter: 1.8,
+        maintReservePerKm: 0.45,
+        tollCost: 8.10
+      }
+    };
+
+    const DEFAULT_SETTINGS = {
+      businessName: 'FletePro',
+      vehicleType: 'Camión 350',
+      selectedVehicleKey: '350',
+      originCity: 'Mérida',
+      phone: '04147090210',
+      ratePerKm: 1.5,
+      minShortTrip: 35,
+      kmPerLiter: 3.5,
+      fuelPricePerLiter: 0.5,
+      tollCost: 5,
+      foodPerDay: 25,
+      lodgingPerNight: 40,
+      helperCost: 10,
+      driverPay: 0,
+      maintReservePerKm: 0.15,
+      exchangeRate: 926.36,
+      vehicleProfiles: JSON.parse(JSON.stringify(DEFAULT_VEHICLE_PROFILES))
+    };
+
+    // Catálogo local de rutas comunes desde la ciudad de salida (km ida).
+    // Se puede ampliar fácilmente.
+    const KNOWN_ROUTES = {
+      'barinas': 170,
+      'caracas': 650,
+      'la azulita': 80,
+      'maracaibo': 350,
+      'valencia': 550,
+      'barquisimeto': 420,
+      'san cristobal': 220,
+      'san cristóbal': 220,
+      'trujillo': 160,
+      'el vigia': 60,
+      'el vigía': 60,
+      'ejido': 15,
+      'las gonzalez': 28,
+      'las gonzález': 28
+    };
+
+    let settings = loadJson(STORAGE_KEYS.settings, DEFAULT_SETTINGS);
+    if (settings && settings.vehicleProfiles && settings.vehicleProfiles.gandola) {
+      const gt = Number(settings.vehicleProfiles.gandola.tollCost);
+      if (!Number.isFinite(gt) || gt === 5 || gt === 8.65 || gt === 12.50) {
+        settings.vehicleProfiles.gandola.tollCost = 8.10;
+        if (settings.selectedVehicleKey === 'gandola' && (Number(settings.tollCost) === 5 || Number(settings.tollCost) === 8.65 || Number(settings.tollCost) === 12.50)) {
+          settings.tollCost = 8.10;
+        }
+        try { localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(settings)); } catch (e) {}
+      }
+    }
+    let trips = loadJson(STORAGE_KEYS.trips, []);
+    let maintExpenses = loadJson(STORAGE_KEYS.maintExpenses, []);
+    let cajaEntries = loadJson(STORAGE_KEYS.cajaEntries, []);
+    let priceMode = 'calc';
+    let tripFilter = 'all';
+    let lastQuoteCalc = null;
+    let editingMaintId = null;
+    let editingCajaId = null;
+    let kmManuallyEdited = false;
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return JSON.parse(JSON.stringify(fallback));
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(fallback)) {
+          return Array.isArray(parsed) ? parsed : [];
+        }
+        return { ...JSON.parse(JSON.stringify(fallback)), ...parsed };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(fallback));
+      }
+    }
+
+    function saveAll() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(settings));
+        localStorage.setItem(STORAGE_KEYS.trips, JSON.stringify(trips));
+        localStorage.setItem(STORAGE_KEYS.maintExpenses, JSON.stringify(maintExpenses));
+        localStorage.setItem(STORAGE_KEYS.cajaEntries, JSON.stringify(cajaEntries));
+      } catch (e) {
+        showToast('No se pudo guardar en memoria local.', 'error');
+      }
+    }
+
+    function money(val) {
+      const n = Number.isFinite(val) ? val : 0;
+      return '$' + n.toFixed(2);
+    }
+
+    function moneyBs(val) {
+      const n = Number.isFinite(val) ? val : 0;
+      const rate = settings.exchangeRate > 0 ? settings.exchangeRate : 1;
+      const bs = n * rate;
+      return 'Bs ' + bs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toast-box');
+      const inner = document.getElementById('toast-inner');
+      inner.textContent = msg;
+      inner.className = type === 'error'
+        ? 'bg-rose-600 text-white text-sm font-semibold px-4 py-3 rounded-2xl shadow-xl border border-rose-400/30 text-center'
+        : 'bg-emerald-600 text-white text-sm font-semibold px-4 py-3 rounded-2xl shadow-xl border border-emerald-400/30 text-center';
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 2600);
+    }
+
+    function registerInstallManifest() {
+      try {
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="42" fill="#10b981"/><path d="M34 66h86v56H34z" fill="#020617"/><path d="M120 82h26l14 18v22h-40z" fill="#020617"/><circle cx="62" cy="130" r="14" fill="#10b981" stroke="#020617" stroke-width="6"/><circle cx="138" cy="130" r="14" fill="#10b981" stroke="#020617" stroke-width="6"/></svg>`;
+        const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+        const manifest = {
+          name: settings.businessName || 'FletePro',
+          short_name: settings.businessName || 'FletePro',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#020617',
+          theme_color: '#0f172a',
+          icons: [{ src: iconUrl, sizes: '192x192', type: 'image/svg+xml' }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const manifestUrl = URL.createObjectURL(blob);
+        let link = document.querySelector('link[rel="manifest"]');
+        if (!link) {
+          link = document.createElement('link');
+          link.rel = 'manifest';
+          document.head.appendChild(link);
+        }
+        link.href = manifestUrl;
+        let appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
+        if (!appleIcon) {
+          appleIcon = document.createElement('link');
+          appleIcon.rel = 'apple-touch-icon';
+          document.head.appendChild(appleIcon);
+        }
+        appleIcon.href = iconUrl;
+      } catch (e) {}
+    }
+
+
+    function getMergedVehicleProfiles() {
+      const saved = settings.vehicleProfiles || {};
+      const out = {};
+      Object.keys(DEFAULT_VEHICLE_PROFILES).forEach((k) => {
+        const merged = { ...DEFAULT_VEHICLE_PROFILES[k], ...(saved[k] || {}) };
+        if (k === 'gandola' && (!Number.isFinite(Number(merged.tollCost)) || Number(merged.tollCost) === 5 || Number(merged.tollCost) === 8.65 || Number(merged.tollCost) === 12.50)) {
+          merged.tollCost = 8.10;
+        }
+        out[k] = merged;
+      });
+      return out;
+    }
+
+    function getActiveVehicleProfile() {
+      const profiles = getMergedVehicleProfiles();
+      const key = settings.selectedVehicleKey && profiles[settings.selectedVehicleKey]
+        ? settings.selectedVehicleKey
+        : '350';
+      return profiles[key];
+    }
+
+    function syncActiveProfileFromSettings() {
+      const profiles = getMergedVehicleProfiles();
+      const key = settings.selectedVehicleKey && profiles[settings.selectedVehicleKey]
+        ? settings.selectedVehicleKey
+        : '350';
+      profiles[key] = {
+        ...profiles[key],
+        ratePerKm: settings.ratePerKm,
+        minShortTrip: settings.minShortTrip,
+        kmPerLiter: settings.kmPerLiter,
+        maintReservePerKm: settings.maintReservePerKm,
+        tollCost: settings.tollCost
+      };
+      settings.vehicleProfiles = profiles;
+    }
+
+    function selectVehicleType(key) {
+      const profiles = getMergedVehicleProfiles();
+      if (!profiles[key]) return;
+      syncActiveProfileFromSettings();
+      const chosen = profiles[key];
+      settings.selectedVehicleKey = key;
+      settings.vehicleType = chosen.label;
+      settings.ratePerKm = chosen.ratePerKm;
+      settings.minShortTrip = chosen.minShortTrip;
+      settings.kmPerLiter = chosen.kmPerLiter;
+      settings.maintReservePerKm = chosen.maintReservePerKm;
+      if (Number.isFinite(chosen.tollCost)) {
+        settings.tollCost = chosen.tollCost;
+      }
+      saveAll();
+      applyBranding();
+      renderVehicleSelectorUI();
+      populateSettingsForm();
+      recalculateQuote();
+    }
+
+    function renderVehicleSelectorUI() {
+      const active = getActiveVehicleProfile();
+      Object.keys(DEFAULT_VEHICLE_PROFILES).forEach((k) => {
+        const btn = document.getElementById('veh-' + k);
+        if (!btn) return;
+        const isSel = k === active.id;
+        btn.className = isSel
+          ? 'p-2.5 rounded-xl border text-left transition bg-emerald-500/15 border-emerald-500 text-white'
+          : 'p-2.5 rounded-xl border text-left transition bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700';
+      });
+      const badge = document.getElementById('badge-vehicle-profile');
+      if (badge) {
+        badge.textContent = `${active.label} · ${money(settings.ratePerKm)}/km`;
+      }
+    }
+
+    function renderVehicleProfilesEditor() {
+      const container = document.getElementById('vehicle-profiles-editor');
+      if (!container) return;
+      const profiles = getMergedVehicleProfiles();
+      container.innerHTML = Object.values(profiles).map((p) => `
+        <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-white">${escapeHtml(p.label)}</span>
+            <span class="text-[10px] text-slate-400">Perfil de unidad</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-0.5">$/km ida</label>
+              <input id="vp-rate-${p.id}" type="number" min="0.1" step="0.05" value="${p.ratePerKm}" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs font-bold text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-0.5">Km por litro</label>
+              <input id="vp-kml-${p.id}" type="number" min="0.5" step="0.1" value="${p.kmPerLiter}" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs font-bold text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-0.5">Mín. corto ($)</label>
+              <input id="vp-min-${p.id}" type="number" min="0" step="5" value="${p.minShortTrip}" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs font-bold text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-0.5">Mant. $/km</label>
+              <input id="vp-maint-${p.id}" type="number" min="0" step="0.05" value="${p.maintReservePerKm}" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs font-bold text-white" />
+            </div>
+            <div class="${p.id === 'gandola' ? 'col-span-2 sm:col-span-2' : ''}">
+              <label class="block text-[10px] text-amber-300/90 mb-0.5">Peaje ref. ($)</label>
+              <input id="vp-toll-${p.id}" type="number" min="0" step="0.01" value="${p.tollCost ?? (p.id === 'gandola' ? 8.10 : 5)}" class="w-full rounded-lg bg-slate-950 border border-amber-500/40 px-2.5 py-1.5 text-xs font-bold text-amber-300" />
+              ${p.id === 'gandola' ? '<p class="text-[10px] text-slate-400 mt-0.5">5 ejes (7.000 Bs): $7.56 · 6 ejes (8.000 Bs): $8.64</p>' : ''}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function saveVehicleProfilesFromForm() {
+      const profiles = getMergedVehicleProfiles();
+      Object.keys(profiles).forEach((k) => {
+        const rateEl = document.getElementById('vp-rate-' + k);
+        const kmlEl = document.getElementById('vp-kml-' + k);
+        const minEl = document.getElementById('vp-min-' + k);
+        const maintEl = document.getElementById('vp-maint-' + k);
+        const tollEl = document.getElementById('vp-toll-' + k);
+        profiles[k] = {
+          ...profiles[k],
+          ratePerKm: Math.max(0.05, parseFloat(rateEl?.value) || profiles[k].ratePerKm),
+          kmPerLiter: Math.max(0.5, parseFloat(kmlEl?.value) || profiles[k].kmPerLiter),
+          minShortTrip: Math.max(0, parseFloat(minEl?.value) || 0),
+          maintReservePerKm: Math.max(0, parseFloat(maintEl?.value) || 0),
+          tollCost: Math.max(0, parseFloat(tollEl?.value) ?? profiles[k].tollCost ?? 0)
+        };
+      });
+      settings.vehicleProfiles = profiles;
+      const active = profiles[settings.selectedVehicleKey] || profiles['350'];
+      settings.ratePerKm = active.ratePerKm;
+      settings.kmPerLiter = active.kmPerLiter;
+      settings.minShortTrip = active.minShortTrip;
+      settings.maintReservePerKm = active.maintReservePerKm;
+      settings.tollCost = active.tollCost ?? settings.tollCost;
+      saveAll();
+      applyBranding();
+      renderVehicleSelectorUI();
+      populateSettingsForm();
+      recalculateQuote();
+      showToast('Tarifas por vehículo guardadas');
+    }
+
+    function applyBranding() {
+      const activeProfile = getActiveVehicleProfile();
+      const unitLabel = (activeProfile && activeProfile.label) || settings.vehicleType || 'Camión 350';
+      document.getElementById('header-business-name').textContent = settings.businessName || 'FletePro';
+      document.getElementById('header-subtitle').textContent = `${unitLabel} · Salida: ${settings.originCity || 'Mérida'}`;
+    }
+
+    function switchTab(tabName) {
+      ['cotizar', 'viajes', 'caja', 'resumen'].forEach((t) => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabName);
+        const btn = document.getElementById('nav-' + t);
+        if (t === tabName) {
+          btn.className = 'relative flex flex-col items-center justify-center py-1.5 rounded-xl text-emerald-400 bg-emerald-500/10 font-bold text-xs transition';
+        } else {
+          btn.className = 'relative flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-white font-semibold text-xs transition';
+        }
+      });
+      if (tabName === 'viajes') renderTripsAndMaint();
+      if (tabName === 'caja') renderCaja();
+      if (tabName === 'resumen') {
+        populateSettingsForm();
+        renderSummary();
+      }
+      lucide.createIcons();
+    }
+
+    function openQuickRates() {
+      switchTab('resumen');
+      setTimeout(() => {
+        document.getElementById('settings-card')?.scrollIntoView({ behavior: 'smooth' });
+      }, 80);
+    }
+
+    function buildGoogleMapsDirectionsUrl(origin, destination, mode = 'preview') {
+      const originWithRegion = origin.toLowerCase().includes('venezuela') ? origin : `${origin}, Venezuela`;
+      const destWithRegion = destination.toLowerCase().includes('venezuela') ? destination : `${destination}, Venezuela`;
+      if (mode === 'start') {
+        // Sin saddr fijo para que Maps tome directamente "Tu ubicación" actual hacia el destino en modo conducción
+        const isAndroid = /android/i.test(navigator.userAgent || '');
+        if (isAndroid) {
+          const fallbackUrl = encodeURIComponent(`https://maps.google.com/maps?daddr=${encodeURIComponent(destWithRegion)}&dirflg=d`);
+          return `intent://maps.google.com/maps?daddr=${encodeURIComponent(destWithRegion)}&dirflg=d#Intent;scheme=https;package=com.google.android.apps.maps;S.browser_fallback_url=${fallbackUrl};end`;
+        }
+        return `https://maps.google.com/maps?daddr=${encodeURIComponent(destWithRegion)}&dirflg=d`;
+      }
+      return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(originWithRegion)}&destination=${encodeURIComponent(destWithRegion)}&travelmode=driving`;
+    }
+
+    function openRouteInGoogleMaps(mode = 'preview') {
+      const origin = (document.getElementById('quote-origin').value || settings.originCity || 'Mérida').trim();
+      const destination = (document.getElementById('quote-destination').value || '').trim();
+
+      if (!destination) {
+        showToast('Escribe primero un destino para abrir el mapa.', 'error');
+        document.getElementById('quote-destination')?.focus();
+        return;
+      }
+
+      const mapsUrl = buildGoogleMapsDirectionsUrl(origin, destination, mode);
+      if (mode === 'start') {
+        showToast(`Iniciando viaje en Maps: ${origin} → ${destination}`);
+        window.location.href = mapsUrl;
+      } else {
+        showToast(`Vista previa de ruta: ${origin} → ${destination}`);
+        window.open(mapsUrl, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    function selectPresetRoute() {
+      const el = document.getElementById('preset-libre');
+      if (el) {
+        el.className = 'p-3 rounded-xl border text-left transition bg-emerald-500/15 border-emerald-500 text-white flex items-center justify-between';
+      }
+      document.getElementById('quote-origin').value = settings.originCity || 'Mérida';
+      document.getElementById('quote-lodging-rate').value = settings.lodgingPerNight ?? 40;
+      document.getElementById('quote-driver-pay').value = settings.driverPay ?? 0;
+      if (!document.getElementById('quote-km').value) {
+        document.getElementById('quote-km').value = 80;
+      }
+      setPriceMode('calc');
+      recalculateQuote();
+    }
+
+    // Autocompleta km según destino. Solo si el usuario NO ha tocado el campo manualmente.
+    function autoFillKmFromDestination() {
+      const dest = (document.getElementById('quote-destination').value || '').toLowerCase().trim();
+      const hint = document.getElementById('km-hint');
+      if (!dest) {
+        hint?.classList.add('hidden');
+        return;
+      }
+      for (const [city, km] of Object.entries(KNOWN_ROUTES)) {
+        if (dest.includes(city)) {
+          document.getElementById('quote-km').value = km;
+          hint?.classList.remove('hidden');
+          recalculateQuote();
+          return;
+        }
+      }
+      hint?.classList.add('hidden');
+    }
+
+    function setPriceMode(mode) {
+      priceMode = mode;
+      const calcBtn = document.getElementById('mode-calc');
+      const customBtn = document.getElementById('mode-custom');
+      const customBox = document.getElementById('custom-price-box');
+
+      if (mode === 'custom') {
+        calcBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+        customBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition';
+        customBox.classList.remove('hidden');
+      } else {
+        calcBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition';
+        customBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+        customBox.classList.add('hidden');
+      }
+      recalculateQuote();
+    }
+
+    function recalculateQuote() {
+      const origin = (document.getElementById('quote-origin').value || settings.originCity || 'Mérida').trim();
+      const destination = (document.getElementById('quote-destination').value || 'Destino').trim();
+      const kmOneWay = Math.max(0, parseFloat(document.getElementById('quote-km').value) || 0);
+      const tollsCount = Math.max(0, parseInt(document.getElementById('quote-tolls-count').value, 10) || 0);
+      const helpersCount = Math.max(0, parseInt(document.getElementById('quote-helpers').value, 10) || 0);
+      const days = Math.max(1, parseInt(document.getElementById('quote-days').value, 10) || 1);
+      const driverPay = Math.max(0, parseFloat(document.getElementById('quote-driver-pay')?.value) || 0);
+      const lodgingNights = Math.max(0, parseInt(document.getElementById('quote-lodging-nights').value, 10) || 0);
+      const lodgingRate = Math.max(0, parseFloat(document.getElementById('quote-lodging-rate').value) || 0);
+      const cargo = (document.getElementById('quote-cargo').value || '').trim();
+
+      const totalKmRoundTrip = kmOneWay * 2;
+      const estLiters = settings.kmPerLiter > 0 ? totalKmRoundTrip / settings.kmPerLiter : 0;
+      const liveLabelEl = document.getElementById('route-live-label');
+      const liveFuelEl = document.getElementById('route-live-fuel');
+      if (liveLabelEl) {
+        liveLabelEl.textContent = `${origin} → ${destination} · ${totalKmRoundTrip} km ida/vuelta`;
+      }
+      if (liveFuelEl) {
+        liveFuelEl.textContent = `~${estLiters.toFixed(1)} L comb.`;
+      }
+      const calculatedClientPrice = kmOneWay <= 50
+        ? Math.max(settings.minShortTrip, kmOneWay * settings.ratePerKm)
+        : kmOneWay * settings.ratePerKm;
+
+      const customPrice = Math.max(0, parseFloat(document.getElementById('quote-custom-price').value) || 0);
+      const clientPrice = priceMode === 'custom' ? customPrice : calculatedClientPrice;
+
+      const litersNeeded = settings.kmPerLiter > 0 ? totalKmRoundTrip / settings.kmPerLiter : 0;
+      const fuelCost = litersNeeded * settings.fuelPricePerLiter;
+      const tollsCost = tollsCount * settings.tollCost;
+      const foodCost = days * settings.foodPerDay;
+      const lodgingCost = lodgingNights > 0 ? lodgingNights * lodgingRate : 0;
+      const helpersCost = helpersCount * settings.helperCost * days;
+      const driverCost = driverPay;
+      const directCosts = fuelCost + tollsCost + foodCost + lodgingCost + helpersCost + driverCost;
+
+      const maintReserve = totalKmRoundTrip * settings.maintReservePerKm;
+      const grossProfit = clientPrice - directCosts;
+      const netProfit = grossProfit - maintReserve;
+      const marginPct = clientPrice > 0 ? (netProfit / clientPrice) * 100 : 0;
+
+      lastQuoteCalc = {
+        origin, destination, kmOneWay, totalKmRoundTrip, tollsCount, helpersCount, days,
+        lodgingNights, lodgingRate, lodgingCost, cargo,
+        clientPrice, fuelCost, tollsCost, foodCost, helpersCost, driverCost, maintReserve, grossProfit, netProfit, marginPct
+      };
+
+      document.getElementById('out-client-total').textContent = money(clientPrice);
+      document.getElementById('out-net-profit').textContent = money(netProfit);
+      document.getElementById('out-net-profit').className = netProfit >= 0
+        ? 'text-xl font-extrabold text-emerald-400'
+        : 'text-xl font-extrabold text-rose-400';
+
+      document.getElementById('lbl-fuel-detail').textContent = `Combustible (${totalKmRoundTrip} km · ${litersNeeded.toFixed(1)} L @ ${settings.kmPerLiter} km/L)`;
+      document.getElementById('out-fuel-cost').textContent = `-${money(fuelCost)}`;
+
+      document.getElementById('lbl-tolls-detail').textContent = `Peajes (${tollsCount} × ${money(settings.tollCost)})`;
+      document.getElementById('out-tolls-cost').textContent = `-${money(tollsCost)}`;
+
+      document.getElementById('lbl-food-detail').textContent = `Comida (${days} d × ${money(settings.foodPerDay)})`;
+      document.getElementById('out-food-cost').textContent = `-${money(foodCost)}`;
+
+      const lodgingHint = document.getElementById('lodging-subtotal-hint');
+      const lodgingRow = document.getElementById('row-lodging-cost');
+      if (lodgingNights > 0) {
+        if (lodgingHint) {
+          lodgingHint.textContent = `Aplica: ${lodgingNights} × ${money(lodgingRate)} = ${money(lodgingCost)}`;
+          lodgingHint.className = 'text-[10px] text-rose-300 font-semibold mt-1';
+        }
+        lodgingRow.classList.remove('hidden');
+        document.getElementById('lbl-lodging-detail').textContent = `Hospedaje (${lodgingNights} n × ${money(lodgingRate)})`;
+        document.getElementById('out-lodging-cost').textContent = `-${money(lodgingCost)}`;
+      } else {
+        if (lodgingHint) {
+          lodgingHint.textContent = `Ref. base ${money(lodgingRate)} · No aplica`;
+          lodgingHint.className = 'text-[10px] text-slate-400 mt-1';
+        }
+        lodgingRow.classList.add('hidden');
+      }
+
+      const helperRow = document.getElementById('row-helpers-cost');
+      if (helpersCount > 0) {
+        helperRow.classList.remove('hidden');
+        document.getElementById('lbl-helpers-detail').textContent = `Ayudantes (${helpersCount} × ${days} d × ${money(settings.helperCost)})`;
+        document.getElementById('out-helpers-cost').textContent = `-${money(helpersCost)}`;
+      } else {
+        helperRow.classList.add('hidden');
+      }
+
+      const driverRow = document.getElementById('row-driver-cost');
+      if (driverCost > 0) {
+        driverRow.classList.remove('hidden');
+        document.getElementById('lbl-driver-detail').textContent = 'Pago chofer';
+        document.getElementById('out-driver-cost').textContent = `-${money(driverCost)}`;
+      } else {
+        driverRow.classList.add('hidden');
+      }
+
+      document.getElementById('lbl-maint-detail').textContent = `Reserva mant. (${totalKmRoundTrip} km × ${money(settings.maintReservePerKm)})`;
+      document.getElementById('out-maint-cost').textContent = `-${money(maintReserve)}`;
+
+      document.getElementById('out-gross-profit').textContent = money(grossProfit);
+      document.getElementById('out-gross-profit').className = grossProfit >= 0 ? 'text-emerald-300' : 'text-rose-400';
+
+      const alertBox = document.getElementById('margin-alert');
+      const alertText = document.getElementById('margin-alert-text');
+      if (netProfit < 0) {
+        alertBox.className = 'rounded-xl p-3 text-xs font-medium bg-rose-500/15 border border-rose-500/40 text-rose-200 flex items-start gap-2';
+        alertText.textContent = `Atención: este cobro no cubre todos los gastos y reserva del viaje (${money(netProfit)}). Conviene revisar el monto.`;
+      } else if (marginPct < 35) {
+        alertBox.className = 'rounded-xl p-3 text-xs font-medium bg-amber-500/15 border border-amber-500/40 text-amber-200 flex items-start gap-2';
+        alertText.textContent = `Margen moderado (${marginPct.toFixed(0)}%). Peajes, hospedaje o comida reducen la ganancia neta.`;
+      } else {
+        alertBox.className = 'rounded-xl p-3 text-xs font-medium bg-emerald-500/10 border border-emerald-500/30 text-emerald-200 flex items-start gap-2';
+        alertText.textContent = `Buen rendimiento (${marginPct.toFixed(0)}% de margen neto estimado).`;
+      }
+
+      const liveRateEl = document.getElementById('quote-exchange-rate');
+      if (liveRateEl && document.activeElement !== liveRateEl) {
+        liveRateEl.value = settings.exchangeRate;
+      }
+    }
+
+    function updateLiveExchangeRate(val) {
+      const parsed = parseFloat(val);
+      if (!Number.isFinite(parsed) || parsed <= 0) return;
+      settings.exchangeRate = parsed;
+      const cfgRateEl = document.getElementById('cfg-exchange-rate');
+      if (cfgRateEl) cfgRateEl.value = settings.exchangeRate;
+      saveAll();
+      recalculateQuote();
+    }
+
+    function syncOriginFromQuote(val) {
+      const cleanVal = String(val || '');
+      settings.originCity = cleanVal.trim() || 'Mérida';
+      const cfgOriginEl = document.getElementById('cfg-origin');
+      if (cfgOriginEl && document.activeElement !== cfgOriginEl) {
+        cfgOriginEl.value = cleanVal;
+      }
+      applyBranding();
+      saveAll();
+      recalculateQuote();
+    }
+
+    function syncOriginFromConfig(val) {
+      const cleanVal = String(val || '');
+      settings.originCity = cleanVal.trim() || 'Mérida';
+      const quoteOriginEl = document.getElementById('quote-origin');
+      if (quoteOriginEl && document.activeElement !== quoteOriginEl) {
+        quoteOriginEl.value = cleanVal;
+      }
+      applyBranding();
+      saveAll();
+      recalculateQuote();
+    }
+
+    function buildWhatsAppMessage() {
+      if (!lastQuoteCalc) recalculateQuote();
+      const q = lastQuoteCalc;
+      const activeProfile = getActiveVehicleProfile();
+      const unitLabel = (activeProfile && activeProfile.label) || settings.vehicleType || 'Camión 350';
+      const rate = settings.exchangeRate > 0 ? settings.exchangeRate : 1;
+      const cargoText = q.cargo || '';
+      return [
+        `🚚 *PRESUPUESTO DE FLETE*`,
+        `• *Ruta:* ${q.origin} → ${q.destination} (${q.kmOneWay} km)`,
+        `• *Unidad:* ${unitLabel}`,
+        cargoText ? `• *Carga:* ${cargoText}` : null,
+        q.helpersCount > 0 ? `• *Ayudantes:* ${q.helpersCount}` : null,
+        `💰 *Total estimado:* *${money(q.clientPrice)}*`,
+        `ℹ️ _Calculado en USD; pagadero en Bs a la tasa BCV del día (ref. ${rate})._`,
+        settings.phone ? `📞 *Contacto:* ${settings.phone}` : null
+      ].filter(Boolean).join('\\n');
+    }
+
+    function sendWhatsAppQuote() {
+      const msg = buildWhatsAppMessage();
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyWhatsAppQuote() {
+      copyTextToClipboard(buildWhatsAppMessage(), 'Presupuesto copiado para WhatsApp');
+    }
+
+    async function copyTextToClipboard(text, successMsg) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          showToast(successMsg);
+          return;
+        }
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      } catch (e) {
+        showToast('No se pudo copiar automáticamente.', 'error');
+      }
+    }
+
+    function saveTripFromQuote() {
+      if (!lastQuoteCalc) recalculateQuote();
+      const q = lastQuoteCalc;
+      const client = (document.getElementById('quote-client').value || '').trim();
+      const trip = {
+        id: 'trip_' + Date.now(),
+        date: new Date().toLocaleDateString('es-VE', { day: '2-digit', month: 'short' }),
+        vehicleType: settings.vehicleType || 'Camión 350',
+        origin: q.origin,
+        destination: q.destination,
+        client,
+        kmOneWay: q.kmOneWay,
+        totalKmRoundTrip: q.totalKmRoundTrip,
+        clientPrice: q.clientPrice,
+        fuelCost: q.fuelCost,
+        tollsCost: q.tollsCost,
+        foodCost: q.foodCost,
+        lodgingCost: q.lodgingCost,
+        helpersCost: q.helpersCost,
+        driverCost: q.driverCost || 0,
+        maintReserve: q.maintReserve,
+        netProfit: q.netProfit,
+        exchangeRate: settings.exchangeRate,
+        status: 'pendiente'
+      };
+      trips.unshift(trip);
+      saveAll();
+      updateNavBadge();
+      showToast(`Viaje a ${q.destination} guardado`);
+    }
+
+    function updateNavBadge() {
+      const badge = document.getElementById('nav-trips-badge');
+      const pending = trips.filter((t) => t.status === 'pendiente').length;
+      if (pending > 0) {
+        badge.textContent = pending;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function setTripFilter(filter) {
+      tripFilter = filter;
+      ['all', 'pendiente', 'pagado'].forEach((f) => {
+        const btn = document.getElementById('filter-' + f);
+        btn.className = f === filter
+          ? 'px-2.5 py-1 rounded-lg font-bold bg-slate-800 text-white'
+          : 'px-2.5 py-1 rounded-lg font-semibold text-slate-400';
+      });
+      renderTripsAndMaint();
+    }
+
+    function toggleTripStatus(id) {
+      const idx = trips.findIndex((t) => t.id === id);
+      if (idx === -1) return;
+      trips[idx].status = trips[idx].status === 'pagado' ? 'pendiente' : 'pagado';
+      saveAll();
+      updateNavBadge();
+      renderTripsAndMaint();
+      renderSummary();
+      showToast(trips[idx].status === 'pagado' ? 'Marcado como pagado' : 'Marcado como pendiente');
+    }
+
+    function deleteTrip(id) {
+      if (!confirm('¿Eliminar este viaje del historial?')) return;
+      trips = trips.filter((t) => t.id !== id);
+      saveAll();
+      updateNavBadge();
+      renderTripsAndMaint();
+      renderSummary();
+      showToast('Viaje eliminado');
+    }
+
+    function toggleMaintExpenseForm() {
+      const form = document.getElementById('maint-expense-form');
+      if (!form.classList.contains('hidden') && !editingMaintId) {
+        form.classList.add('hidden');
+        return;
+      }
+      resetMaintFormState();
+      form.classList.remove('hidden');
+      document.getElementById('maint-desc')?.focus();
+    }
+
+    function resetMaintFormState() {
+      editingMaintId = null;
+      document.getElementById('maint-desc').value = '';
+      document.getElementById('maint-amount').value = '';
+      document.getElementById('maint-form-title').textContent = 'Nuevo gasto de mantenimiento';
+      document.getElementById('maint-submit-btn').textContent = 'Guardar gasto de mantenimiento';
+    }
+
+    function cancelMaintEdit() {
+      resetMaintFormState();
+      document.getElementById('maint-expense-form').classList.add('hidden');
+      renderTripsAndMaint();
+    }
+
+    function startEditMaintExpense(id) {
+      const item = maintExpenses.find((e) => e.id === id);
+      if (!item) return;
+      editingMaintId = id;
+      document.getElementById('maint-desc').value = item.desc;
+      document.getElementById('maint-amount').value = item.amount;
+      document.getElementById('maint-form-title').textContent = 'Editando gasto de mantenimiento';
+      document.getElementById('maint-submit-btn').textContent = 'Actualizar gasto';
+      document.getElementById('maint-expense-form').classList.remove('hidden');
+      renderTripsAndMaint();
+      document.getElementById('maint-desc')?.focus();
+    }
+
+    function saveMaintExpense() {
+      const desc = (document.getElementById('maint-desc').value || '').trim();
+      const amount = parseFloat(document.getElementById('maint-amount').value);
+      if (!desc || !Number.isFinite(amount) || amount <= 0) {
+        showToast('Indica el concepto y un monto mayor a 0.', 'error');
+        return;
+      }
+
+      if (editingMaintId) {
+        const idx = maintExpenses.findIndex((e) => e.id === editingMaintId);
+        if (idx !== -1) {
+          maintExpenses[idx].desc = desc;
+          maintExpenses[idx].amount = amount;
+        }
+        showToast('Gasto actualizado');
+      } else {
+        maintExpenses.unshift({
+          id: 'm_' + Date.now(),
+          date: new Date().toLocaleDateString('es-VE', { day: '2-digit', month: 'short' }),
+          desc,
+          amount
+        });
+        showToast('Gasto descontado del fondo');
+      }
+
+      resetMaintFormState();
+      document.getElementById('maint-expense-form').classList.add('hidden');
+      saveAll();
+      setViajesSubtab('truck');
+    }
+
+    function deleteMaintExpense(id) {
+      if (!confirm('¿Eliminar este gasto de mantenimiento?')) return;
+      maintExpenses = maintExpenses.filter((e) => e.id !== id);
+      if (editingMaintId === id) {
+        resetMaintFormState();
+        document.getElementById('maint-expense-form').classList.add('hidden');
+      }
+      saveAll();
+      renderTripsAndMaint();
+      showToast('Gasto eliminado');
+    }
+
+    function getMaintFundBalance() {
+      const accumulated = trips.reduce((acc, t) => acc + (t.maintReserve || 0), 0);
+      const spent = maintExpenses.reduce((acc, e) => acc + (e.amount || 0), 0);
+      return accumulated - spent;
+    }
+
+    let viajesSubtab = 'trips';
+
+    function setViajesSubtab(sub) {
+      viajesSubtab = sub === 'truck' ? 'truck' : 'trips';
+      const btnTrips = document.getElementById('subtab-viajes-list');
+      const btnTruck = document.getElementById('subtab-viajes-truck');
+      const viewTrips = document.getElementById('viajes-view-trips');
+      const viewTruck = document.getElementById('viajes-view-truck');
+
+      if (viajesSubtab === 'truck') {
+        btnTrips.className = 'py-2 px-3 rounded-xl text-xs font-bold text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition';
+        btnTruck.className = 'py-2 px-3 rounded-xl text-xs font-extrabold bg-amber-400 text-slate-950 flex items-center justify-center gap-1.5 transition';
+        viewTrips.classList.add('hidden');
+        viewTruck.classList.remove('hidden');
+      } else {
+        btnTrips.className = 'py-2 px-3 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950 flex items-center justify-center gap-1.5 transition';
+        btnTruck.className = 'py-2 px-3 rounded-xl text-xs font-bold text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition';
+        viewTrips.classList.remove('hidden');
+        viewTruck.classList.add('hidden');
+      }
+      renderTripsAndMaint();
+    }
+
+    function renderTripsAndMaint() {
+      const totalIncome = trips.reduce((acc, t) => acc + (t.clientPrice || 0), 0);
+      const tripDirectCosts = trips.reduce((acc, t) => acc + (
+        (t.fuelCost || 0) + (t.tollsCost || 0) + (t.foodCost || 0) +
+        (t.lodgingCost || 0) + (t.helpersCost || 0) + (t.driverCost || 0)
+      ), 0);
+      const truckMaintSpent = maintExpenses.reduce((acc, e) => acc + (e.amount || 0), 0);
+      const totalTruckAndTripExpenses = tripDirectCosts + truckMaintSpent;
+      const netBalance = totalIncome - totalTruckAndTripExpenses;
+
+      const kpiInc = document.getElementById('viajes-kpi-income');
+      const kpiExp = document.getElementById('viajes-kpi-expenses');
+      const kpiBal = document.getElementById('viajes-kpi-balance');
+      const truckSum = document.getElementById('truck-spent-summary');
+      if (kpiInc) kpiInc.textContent = money(totalIncome);
+      if (kpiExp) kpiExp.textContent = money(totalTruckAndTripExpenses);
+      if (kpiBal) {
+        kpiBal.textContent = money(netBalance);
+        kpiBal.className = netBalance >= 0
+          ? 'text-sm sm:text-base font-extrabold text-emerald-300 mt-0.5'
+          : 'text-sm sm:text-base font-extrabold text-rose-400 mt-0.5';
+      }
+      if (truckSum) {
+        truckSum.textContent = `Taller/camión: ${money(truckMaintSpent)} · En rutas: ${money(tripDirectCosts)}`;
+      }
+
+      document.getElementById('maint-fund-balance').textContent = money(getMaintFundBalance());
+
+      const maintListEl = document.getElementById('maint-expenses-list');
+      if (maintExpenses.length > 0) {
+        maintListEl.classList.remove('hidden');
+        maintListEl.innerHTML = `
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Últimos gastos descontados</p>
+          ${maintExpenses.map((e) => {
+            const isEditing = e.id === editingMaintId;
+            return `
+              <div class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs border transition ${isEditing ? 'bg-amber-500/10 border-amber-500/50' : 'bg-slate-900/70 border-transparent'}">
+                <div class="min-w-0">
+                  <span class="font-semibold text-slate-200">${escapeHtml(e.desc)}</span>
+                  <span class="text-slate-500 ml-1.5">${e.date}</span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="font-bold text-rose-300 mr-1">-${money(e.amount)}</span>
+                  <button type="button" onclick="startEditMaintExpense('${e.id}')" class="p-1 rounded-lg text-slate-400 hover:text-amber-300 hover:bg-amber-500/10 transition" aria-label="Editar gasto">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button type="button" onclick="deleteMaintExpense('${e.id}')" class="p-1 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition" aria-label="Eliminar gasto">
+                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        `;
+      } else {
+        maintListEl.classList.add('hidden');
+        maintListEl.innerHTML = '';
+      }
+
+      const listEl = document.getElementById('trips-list');
+      const filtered = trips.filter((t) => tripFilter === 'all' || t.status === tripFilter);
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-cardbg border border-slate-800 rounded-2xl p-6 text-center space-y-2">
+            <p class="text-sm font-semibold text-slate-300">No hay viajes en esta vista</p>
+            <p class="text-xs text-slate-400">Calcula un flete en la pestaña Cotizar y toca "Guardar viaje".</p>
+          </div>`;
+        lucide.createIcons();
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((t) => {
+        const isPaid = t.status === 'pagado';
+        const statusBadge = isPaid
+          ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Pagado</span>'
+          : '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">Pendiente</span>';
+
+        return `
+          <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-extrabold text-white">${escapeHtml(t.origin)} → ${escapeHtml(t.destination)}</span>
+                  ${statusBadge}
+                </div>
+                <p class="text-xs text-slate-400 mt-0.5">${t.date} · ${escapeHtml(t.vehicleType || 'Camión 350')} · ${t.kmOneWay} km ida (${t.totalKmRoundTrip} km total)${t.client ? ' · ' + escapeHtml(t.client) : ''}</p>
+              </div>
+              <div class="text-right">
+                <p class="text-base font-extrabold text-white">${money(t.clientPrice)}</p>
+                <p class="text-xs font-semibold ${t.netProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'}">Neto: ${money(t.netProfit)}</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-800/80 text-xs">
+              <span class="text-amber-300/90">Reserva mant.: ${money(t.maintReserve)}${t.lodgingCost > 0 ? ' · Hosp.: ' + money(t.lodgingCost) : ''}</span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleTripStatus('${t.id}')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-semibold transition">
+                  ${isPaid ? 'Marcar pendiente' : 'Marcar pagado'}
+                </button>
+                <button type="button" onclick="deleteTrip('${t.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition" aria-label="Eliminar viaje">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+      lucide.createIcons();
+    }
+
+
+    function getTripGrossAfterExpenses(t) {
+      const directExpenses = (t.fuelCost || 0) + (t.tollsCost || 0) + (t.foodCost || 0) + (t.lodgingCost || 0) + (t.helpersCost || 0) + (t.driverCost || 0);
+      return (t.clientPrice || 0) - directExpenses;
+    }
+
+    function getTotalTripGrossAfterExpenses() {
+      return trips.reduce((acc, t) => acc + getTripGrossAfterExpenses(t), 0);
+    }
+
+    function getCajaAdjustmentsTotal() {
+      return cajaEntries.reduce((acc, item) => {
+        const amt = item.amount || 0;
+        return item.type === 'out' ? acc - amt : acc + amt;
+      }, 0);
+    }
+
+    function toggleCajaEntryForm() {
+      const form = document.getElementById('caja-entry-form');
+      if (!form.classList.contains('hidden') && !editingCajaId) {
+        form.classList.add('hidden');
+        return;
+      }
+      resetCajaFormState();
+      form.classList.remove('hidden');
+      document.getElementById('caja-entry-desc')?.focus();
+    }
+
+    function resetCajaFormState() {
+      editingCajaId = null;
+      document.getElementById('caja-entry-type').value = 'in';
+      document.getElementById('caja-entry-desc').value = '';
+      document.getElementById('caja-entry-amount').value = '';
+      document.getElementById('caja-form-title').textContent = 'Nuevo movimiento de caja';
+      document.getElementById('caja-submit-btn').textContent = 'Guardar movimiento';
+    }
+
+    function cancelCajaEdit() {
+      resetCajaFormState();
+      document.getElementById('caja-entry-form').classList.add('hidden');
+      renderCaja();
+    }
+
+    function startEditCajaEntry(id) {
+      const item = cajaEntries.find((e) => e.id === id);
+      if (!item) return;
+      editingCajaId = id;
+      document.getElementById('caja-entry-type').value = item.type === 'out' ? 'out' : 'in';
+      document.getElementById('caja-entry-desc').value = item.desc;
+      document.getElementById('caja-entry-amount').value = item.amount;
+      document.getElementById('caja-form-title').textContent = 'Editando movimiento de caja';
+      document.getElementById('caja-submit-btn').textContent = 'Actualizar movimiento';
+      document.getElementById('caja-entry-form').classList.remove('hidden');
+      renderCaja();
+      document.getElementById('caja-entry-desc')?.focus();
+    }
+
+    function saveCajaEntry() {
+      const type = document.getElementById('caja-entry-type').value === 'out' ? 'out' : 'in';
+      const desc = (document.getElementById('caja-entry-desc').value || '').trim();
+      const amount = parseFloat(document.getElementById('caja-entry-amount').value);
+      if (!desc || !Number.isFinite(amount) || amount <= 0) {
+        showToast('Indica el concepto y un monto mayor a 0.', 'error');
+        return;
+      }
+
+      if (editingCajaId) {
+        const idx = cajaEntries.findIndex((e) => e.id === editingCajaId);
+        if (idx !== -1) {
+          cajaEntries[idx].type = type;
+          cajaEntries[idx].desc = desc;
+          cajaEntries[idx].amount = amount;
+        }
+        showToast('Movimiento de caja actualizado');
+      } else {
+        cajaEntries.unshift({
+          id: 'c_' + Date.now(),
+          date: new Date().toLocaleDateString('es-VE', { day: '2-digit', month: 'short' }),
+          type,
+          desc,
+          amount
+        });
+        showToast(type === 'out' ? 'Salida registrada en caja' : 'Ingreso registrado en caja');
+      }
+
+      resetCajaFormState();
+      document.getElementById('caja-entry-form').classList.add('hidden');
+      saveAll();
+      renderCaja();
+    }
+
+    function deleteCajaEntry(id) {
+      if (!confirm('¿Eliminar este movimiento de caja?')) return;
+      cajaEntries = cajaEntries.filter((e) => e.id !== id);
+      if (editingCajaId === id) {
+        resetCajaFormState();
+        document.getElementById('caja-entry-form').classList.add('hidden');
+      }
+      saveAll();
+      renderCaja();
+      showToast('Movimiento eliminado');
+    }
+
+    function renderCaja() {
+      const grossFromTrips = getTotalTripGrossAfterExpenses();
+      const maintFund = getMaintFundBalance();
+      const adjTotal = getCajaAdjustmentsTotal();
+      const availableBalance = grossFromTrips + adjTotal;
+
+      document.getElementById('caja-gross-trips').textContent = money(grossFromTrips);
+      document.getElementById('caja-maint-fund').textContent = money(maintFund);
+      document.getElementById('caja-available-balance').textContent = money(availableBalance);
+      document.getElementById('caja-available-balance').className = availableBalance >= 0
+        ? 'text-2xl font-extrabold text-white mt-0.5'
+        : 'text-2xl font-extrabold text-rose-400 mt-0.5';
+      document.getElementById('caja-adjustments-summary').textContent =
+        `Movimientos extra: ${adjTotal >= 0 ? '+' : '-'}${money(Math.abs(adjTotal))}`;
+
+      const entriesEl = document.getElementById('caja-entries-list');
+      if (cajaEntries.length > 0) {
+        entriesEl.classList.remove('hidden');
+        entriesEl.innerHTML = `
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Movimientos registrados</p>
+          ${cajaEntries.map((e) => {
+            const isOut = e.type === 'out';
+            const isEditing = e.id === editingCajaId;
+            return `
+              <div class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs border transition ${isEditing ? 'bg-sky-500/10 border-sky-500/50' : 'bg-slate-900/70 border-transparent'}">
+                <div class="min-w-0">
+                  <span class="font-semibold text-slate-200">${escapeHtml(e.desc)}</span>
+                  <span class="text-slate-500 ml-1.5">${e.date}</span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="font-bold mr-1 ${isOut ? 'text-rose-300' : 'text-emerald-300'}">${isOut ? '-' : '+'}${money(e.amount)}</span>
+                  <button type="button" onclick="startEditCajaEntry('${e.id}')" class="p-1 rounded-lg text-slate-400 hover:text-sky-300 hover:bg-sky-500/10 transition" aria-label="Editar movimiento">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button type="button" onclick="deleteCajaEntry('${e.id}')" class="p-1 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition" aria-label="Eliminar movimiento">
+                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        `;
+      } else {
+        entriesEl.classList.add('hidden');
+        entriesEl.innerHTML = '';
+      }
+
+      const breakdownEl = document.getElementById('caja-trips-breakdown');
+      if (trips.length === 0) {
+        breakdownEl.innerHTML = `
+          <p class="text-xs text-slate-400">Aún no hay viajes guardados para sumar ganancia tras gastos.</p>
+        `;
+      } else {
+        breakdownEl.innerHTML = trips.map((t) => {
+          const tripGrossAfterExp = getTripGrossAfterExpenses(t);
+          const expensesSum = (t.fuelCost || 0) + (t.tollsCost || 0) + (t.foodCost || 0) + (t.lodgingCost || 0) + (t.helpersCost || 0) + (t.driverCost || 0);
+          return `
+            <div class="rounded-xl bg-slate-900/80 border border-slate-800/80 p-3 flex items-center justify-between gap-2 text-xs">
+              <div class="min-w-0">
+                <p class="font-bold text-white truncate">${escapeHtml(t.origin)} → ${escapeHtml(t.destination)} <span class="text-[11px] font-semibold text-sky-300">(${escapeHtml(t.vehicleType || 'Camión 350')})</span></p>
+                <p class="text-[11px] text-slate-400 mt-0.5">Cobro: ${money(t.clientPrice || 0)} · Gastos viaje: -${money(expensesSum)} · Camión: ${money(t.maintReserve || 0)}</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="text-[10px] text-slate-400">Tras gastos</p>
+                <p class="font-extrabold ${tripGrossAfterExp >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${money(tripGrossAfterExp)}</p>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      lucide.createIcons();
+    }
+
+    function renderSummary() {
+      const billed = trips.reduce((acc, t) => acc + (t.clientPrice || 0), 0);
+      const profit = trips.reduce((acc, t) => acc + (t.netProfit || 0), 0);
+      const pending = trips.filter((t) => t.status === 'pendiente').reduce((acc, t) => acc + (t.clientPrice || 0), 0);
+
+      document.getElementById('sum-billed').textContent = money(billed);
+      document.getElementById('sum-profit').textContent = money(profit);
+      document.getElementById('sum-trips-count').textContent = String(trips.length);
+      document.getElementById('sum-pending').textContent = money(pending);
+    }
+
+    function populateSettingsForm() {
+      renderVehicleProfilesEditor();
+      document.getElementById('cfg-business').value = settings.businessName;
+      document.getElementById('cfg-vehicle').value = settings.vehicleType;
+      document.getElementById('cfg-origin').value = settings.originCity;
+      document.getElementById('cfg-phone').value = settings.phone;
+      document.getElementById('cfg-rate-km').value = settings.ratePerKm;
+      document.getElementById('cfg-min-short').value = settings.minShortTrip;
+      document.getElementById('cfg-km-liter').value = settings.kmPerLiter;
+      document.getElementById('cfg-fuel-price').value = settings.fuelPricePerLiter;
+      document.getElementById('cfg-toll-cost').value = settings.tollCost;
+      document.getElementById('cfg-food-day').value = settings.foodPerDay;
+      document.getElementById('cfg-lodging-night').value = settings.lodgingPerNight ?? 40;
+      document.getElementById('cfg-helper-cost').value = settings.helperCost;
+      if (document.getElementById('cfg-driver-pay')) document.getElementById('cfg-driver-pay').value = settings.driverPay ?? 0;
+      document.getElementById('cfg-maint-km').value = settings.maintReservePerKm;
+      document.getElementById('cfg-exchange-rate').value = settings.exchangeRate;
+    }
+
+    function saveSettingsFromForm() {
+      const currentProfiles = getMergedVehicleProfiles();
+      const activeKey = settings.selectedVehicleKey && currentProfiles[settings.selectedVehicleKey]
+        ? settings.selectedVehicleKey
+        : '350';
+      const newVehicleLabel = (document.getElementById('cfg-vehicle').value || currentProfiles[activeKey]?.label || 'Camión 350').trim();
+      currentProfiles[activeKey] = {
+        ...currentProfiles[activeKey],
+        label: newVehicleLabel
+      };
+      settings = {
+        ...settings,
+        businessName: (document.getElementById('cfg-business').value || 'FletePro').trim(),
+        vehicleType: newVehicleLabel,
+        selectedVehicleKey: activeKey,
+        originCity: (document.getElementById('cfg-origin').value || 'Mérida').trim(),
+        phone: (document.getElementById('cfg-phone').value || '').trim(),
+        ratePerKm: Math.max(0.05, parseFloat(document.getElementById('cfg-rate-km').value) || 1.5),
+        minShortTrip: Math.max(0, parseFloat(document.getElementById('cfg-min-short').value) || 0),
+        kmPerLiter: Math.max(0.5, parseFloat(document.getElementById('cfg-km-liter').value) || 3.5),
+        fuelPricePerLiter: Math.max(0.01, parseFloat(document.getElementById('cfg-fuel-price').value) || 0.5),
+        tollCost: Math.max(0, parseFloat(document.getElementById('cfg-toll-cost').value) || 0),
+        foodPerDay: Math.max(0, parseFloat(document.getElementById('cfg-food-day').value) || 0),
+        lodgingPerNight: Math.max(0, parseFloat(document.getElementById('cfg-lodging-night').value) || 0),
+        helperCost: Math.max(0, parseFloat(document.getElementById('cfg-helper-cost').value) || 0),
+        driverPay: Math.max(0, parseFloat(document.getElementById('cfg-driver-pay')?.value) || 0),
+        maintReservePerKm: Math.max(0, parseFloat(document.getElementById('cfg-maint-km').value) || 0),
+        exchangeRate: Math.max(0.01, parseFloat(document.getElementById('cfg-exchange-rate').value) || 926.36),
+        vehicleProfiles: currentProfiles
+      };
+      syncActiveProfileFromSettings();
+      document.getElementById('quote-lodging-rate').value = settings.lodgingPerNight;
+      if (document.getElementById('quote-driver-pay')) document.getElementById('quote-driver-pay').value = settings.driverPay ?? 0;
+      saveAll();
+      applyBranding();
+      renderVehicleSelectorUI();
+      recalculateQuote();
+      showToast('Parámetros guardados');
+    }
+
+    function resetDefaultSettings() {
+      settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+      document.getElementById('quote-lodging-rate').value = settings.lodgingPerNight;
+      saveAll();
+      populateSettingsForm();
+      applyBranding();
+      renderVehicleSelectorUI();
+      recalculateQuote();
+      showToast('Tarifas restauradas a la base');
+    }
+
+    function exportBackup() {
+      const payload = {
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        settings,
+        trips,
+        maintExpenses,
+        cajaEntries
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `fletepro-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Respaldo descargado');
+    }
+
+    function importBackup(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (data.settings) settings = { ...DEFAULT_SETTINGS, ...data.settings };
+          if (Array.isArray(data.trips)) trips = data.trips;
+          if (Array.isArray(data.maintExpenses)) maintExpenses = data.maintExpenses;
+          if (Array.isArray(data.cajaEntries)) cajaEntries = data.cajaEntries;
+          saveAll();
+          applyBranding();
+          populateSettingsForm();
+          document.getElementById('quote-lodging-rate').value = settings.lodgingPerNight ?? 40;
+          recalculateQuote();
+          renderSummary();
+          updateNavBadge();
+          showToast('Respaldo restaurado correctamente');
+        } catch (err) {
+          showToast('Archivo JSON inválido.', 'error');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function fetchBCVRate() {
+      const btn = document.getElementById('btn-fetch-bcv');
+      const statusEl = document.getElementById('bcv-status-text');
+      const originalHtml = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span>Consultando...</span>';
+      }
+      if (statusEl) statusEl.textContent = 'Consultando fuentes públicas de tasa...';
+
+      const endpoints = [
+        'https://ve.dolarapi.com/v1/dolares/oficial',
+        'https://pydolarve.org/api/v1/dollar?page=bcv&monitor=enparalelovzla'
+      ];
+
+      let foundRate = null;
+      for (const url of endpoints) {
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 5500);
+          const res = await fetch(url, { signal: controller.signal, cache: 'no-store' });
+          clearTimeout(timer);
+          if (!res.ok) continue;
+          const data = await res.json();
+
+          // Formato dolarapi.com: { promedio: 926.36, fechaActualizacion: ... }
+          if (data && typeof data.promedio === 'number' && data.promedio > 10) {
+            foundRate = Number(data.promedio.toFixed(2));
+            break;
+          }
+          // Formato pydolarve
+          const bcvPrice = data?.monitors?.bcv?.price ?? data?.price;
+          if (typeof bcvPrice === 'number' && bcvPrice > 10) {
+            foundRate = Number(bcvPrice.toFixed(2));
+            break;
+          }
+        } catch (err) {
+          // Intentar siguiente fuente
+        }
+      }
+
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml || '<span>Consultar tasa</span>';
+      }
+
+      if (foundRate && Number.isFinite(foundRate) && foundRate > 0) {
+        const inputEl = document.getElementById('quote-exchange-rate');
+        if (inputEl) inputEl.value = foundRate;
+        updateLiveExchangeRate(foundRate);
+        const nowTime = new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' });
+        if (statusEl) statusEl.textContent = `Actualizada hoy (${nowTime}) · Editable`;
+        showToast(`Tasa actualizada a Bs ${foundRate.toFixed(2)}`);
+      } else {
+        if (statusEl) statusEl.textContent = 'Sin respuesta automática · Escríbela o abre BCV';
+        showToast('No hubo respuesta automática. Puedes escribirla o abrir BCV.', 'error');
+      }
+      lucide.createIcons();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      registerInstallManifest();
+      applyBranding();
+      renderVehicleSelectorUI();
+      selectPresetRoute();
+      updateNavBadge();
+      recalculateQuote();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
