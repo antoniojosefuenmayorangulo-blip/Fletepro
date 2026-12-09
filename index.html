@@ -18,320 +18,65 @@
       --sky: #38bdf8;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(16, 185, 129, 0.25); }
-    html {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--text);
-      overflow-x: hidden;
-      -webkit-text-size-adjust: 100%;
-    }
-    body {
-      margin: 0;
-      padding: 0 0 96px 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.35;
-      overflow-x: hidden;
-      min-height: 100vh;
-    }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(15, 23, 42, 0.97);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
-    }
-    .header-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .brand-title {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 800;
-      color: #fff;
-    }
-    .brand-sub {
-      margin: 1px 0 0 0;
-      font-size: 11px;
-      color: #6ee7b7;
-    }
-    main {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 10px 12px;
-    }
-    .two-col-main {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 10px;
-      align-items: start;
-    }
-    @media (min-width: 720px) {
-      .two-col-main {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-    .two-col-main .card {
-      margin-bottom: 0;
-    }
-    .card-title {
-      margin: 0 0 8px 0;
-      font-size: 14px;
-      font-weight: 700;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-    }
-    label {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 3px;
-      font-weight: 600;
-    }
-    input, select, textarea {
-      width: 100%;
-      background: #020617;
-      border: 1px solid #334155;
-      border-radius: 8px;
-      padding: 8px 9px;
-      color: #fff;
-      font-size: 14px;
-      outline: none;
-    }
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--emerald);
-    }
-    .veh-select-wrap {
-      position: relative;
-      margin-bottom: 8px;
-    }
-    .veh-select {
-      appearance: none;
-      -webkit-appearance: none;
-      background: #020617;
-      border: 1px solid rgba(16, 185, 129, 0.55);
-      border-radius: 10px;
-      padding: 10px 36px 10px 11px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #fff;
-      cursor: pointer;
-    }
-    .veh-select-wrap::after {
-      content: "▾";
-      position: absolute;
-      right: 12px;
-      top: 31px;
-      color: #34d399;
-      font-size: 14px;
-      pointer-events: none;
-    }
-    .veh-meta-pill {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-top: 6px;
-      padding: 6px 10px;
-      border-radius: 8px;
-      background: rgba(16, 185, 129, 0.09);
-      border: 1px solid rgba(16, 185, 129, 0.25);
-      font-size: 11px;
-      color: #a7f3d0;
-    }
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      border: none;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 12px;
-      padding: 8px 10px;
-    }
+    html { margin: 0; padding: 0; background: var(--bg); color: var(--text); overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; padding: 0 0 96px 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.35; overflow-x: hidden; min-height: 100vh; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(15, 23, 42, 0.97); border-bottom: 1px solid var(--border); padding: 10px 14px; }
+    .header-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand-title { margin: 0; font-size: 18px; font-weight: 800; color: #fff; }
+    .brand-sub { margin: 1px 0 0 0; font-size: 11px; color: #6ee7b7; }
+    main { max-width: 960px; margin: 0 auto; padding: 10px 12px; }
+    .two-col-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-items: start; }
+    @media (min-width: 720px) { .two-col-main { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+    .two-col-main .card { margin-bottom: 0; }
+    .card-title { margin: 0 0 8px 0; font-size: 14px; font-weight: 700; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; font-weight: 600; }
+    input, select, textarea { width: 100%; background: #020617; border: 1px solid #334155; border-radius: 8px; padding: 8px 9px; color: #fff; font-size: 14px; outline: none; }
+    input:focus, select:focus, textarea:focus { border-color: var(--emerald); }
+    .veh-select-wrap { position: relative; margin-bottom: 8px; }
+    .veh-select { appearance: none; -webkit-appearance: none; background: #020617; border: 1px solid rgba(16, 185, 129, 0.55); border-radius: 10px; padding: 10px 36px 10px 11px; font-size: 13px; font-weight: 700; color: #fff; cursor: pointer; }
+    .veh-select-wrap::after { content: "▾"; position: absolute; right: 12px; top: 31px; color: #34d399; font-size: 14px; pointer-events: none; }
+    .veh-meta-pill { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; padding: 6px 10px; border-radius: 8px; background: rgba(16, 185, 129, 0.09); border: 1px solid rgba(16, 185, 129, 0.25); font-size: 11px; color: #a7f3d0; }
+    button { font-family: inherit; cursor: pointer; border: none; border-radius: 8px; font-weight: 700; font-size: 12px; padding: 8px 10px; }
     .btn-primary { background: var(--emerald); color: #020617; }
     .btn-secondary { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
     .btn-amber { background: var(--amber); color: #020617; }
     .btn-sky { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); }
-    .btn-danger-sm {
-      background: rgba(244, 63, 94, 0.15);
-      color: #fda4af;
-      border: 1px solid rgba(244, 63, 94, 0.35);
-      padding: 5px 8px;
-      font-size: 11px;
-    }
-    .row-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      padding: 5px 0;
-      border-bottom: 1px solid rgba(30, 41, 59, 0.7);
-      gap: 8px;
-    }
+    .btn-danger-sm { background: rgba(244, 63, 94, 0.15); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35); padding: 5px 8px; font-size: 11px; }
+    .row-line { display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding: 5px 0; border-bottom: 1px solid rgba(30, 41, 59, 0.7); gap: 8px; }
     .row-line:last-child { border-bottom: none; }
-    .total-box {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      padding-bottom: 8px;
-      margin-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-    }
+    .total-box { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--border); }
     .big-price { font-size: 24px; font-weight: 900; color: #fff; margin: 1px 0 0 0; }
-    .alert-box {
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 11px;
-      margin: 8px 0;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #a7f3d0;
-    }
-    .alert-warn {
-      background: rgba(245, 158, 11, 0.14);
-      border-color: rgba(245, 158, 11, 0.4);
-      color: #fde68a;
-    }
-    .alert-bad {
-      background: rgba(244, 63, 94, 0.15);
-      border-color: rgba(244, 63, 94, 0.4);
-      color: #fecdd3;
-    }
+    .alert-box { border-radius: 10px; padding: 8px 10px; font-size: 11px; margin: 8px 0; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); color: #a7f3d0; }
+    .alert-warn { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.4); color: #fde68a; }
+    .alert-bad { background: rgba(244, 63, 94, 0.15); border-color: rgba(244, 63, 94, 0.4); color: #fecdd3; }
     .hidden { display: none !important; }
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      width: 100%;
-      z-index: 40;
-      background: #0f172a;
-      border-top: 1px solid #334155;
-      padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px)) 10px;
-      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.55);
-    }
-    .nav-grid {
-      max-width: 960px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 6px;
-    }
-    .nav-btn {
-      background: #020617;
-      border: 1px solid #334155;
-      color: #cbd5e1;
-      padding: 10px 4px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 800;
-      min-height: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-    }
-    .nav-btn.active {
-      background: rgba(16, 185, 129, 0.22);
-      border-color: var(--emerald);
-      color: #34d399;
-    }
-    .wa-share-btn {
-      padding: 12px 12px;
-      font-size: 14px;
-      font-weight: 800;
-      border-radius: 10px;
-      min-height: 44px;
-    }
-    .trip-details-panel {
-      margin-top: 8px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px dashed #334155;
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 12px;
-    }
-    .toast {
-      position: fixed;
-      top: 58px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 60;
-      background: var(--emerald-dark);
-      color: #fff;
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
-      max-width: 92%;
-      text-align: center;
-    }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; width: 100%; z-index: 40; background: #0f172a; border-top: 1px solid #334155; padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px)) 10px; box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.55); }
+    .nav-grid { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .nav-btn { background: #020617; border: 1px solid #334155; color: #cbd5e1; padding: 10px 4px; border-radius: 10px; font-size: 12px; font-weight: 800; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 4px; }
+    .nav-btn.active { background: rgba(16, 185, 129, 0.22); border-color: var(--emerald); color: #34d399; }
+    .wa-share-btn { padding: 12px 12px; font-size: 14px; font-weight: 800; border-radius: 10px; min-height: 44px; }
+    .trip-details-panel { margin-top: 8px; background: rgba(15, 23, 42, 0.85); border: 1px dashed #334155; border-radius: 8px; padding: 8px 10px; font-size: 12px; }
+    .toast { position: fixed; top: 58px; left: 50%; transform: translateX(-50%); z-index: 60; background: var(--emerald-dark); color: #fff; padding: 8px 14px; border-radius: 10px; font-size: 12px; font-weight: 700; box-shadow: 0 10px 25px rgba(0,0,0,0.45); max-width: 92%; text-align: center; }
     .toast.error { background: #be123c; }
-    .badge {
-      display: inline-block;
-      padding: 2px 6px;
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 700;
-    }
+    .badge { display: inline-block; padding: 2px 6px; border-radius: 999px; font-size: 10px; font-weight: 700; }
     .badge-pending { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
     .badge-paid { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
     .muted { color: var(--muted); font-size: 11px; }
-    .item-box {
-      background: #020617;
-      border: 1px solid #1e293b;
-      border-radius: 10px;
-      padding: 8px 10px;
-      margin-bottom: 8px;
-    }
+    .item-box { background: #020617; border: 1px solid #1e293b; border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
     .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .flex-gap { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
     .mt-1 { margin-top: 4px; }
     .mt-2 { margin-top: 6px; }
-    .mode-pill {
-      display: inline-flex;
-      background: #020617;
-      border: 1px solid #1e293b;
-      border-radius: 8px;
-      padding: 2px;
-    }
+    .mode-pill { display: inline-flex; background: #020617; border: 1px solid #1e293b; border-radius: 8px; padding: 2px; }
     .mode-pill button { padding: 6px 8px; font-size: 11px; border-radius: 6px; background: transparent; color: var(--muted); }
     .mode-pill button.active { background: var(--emerald); color: #020617; }
     .mode-pill button.active-amber { background: var(--amber); color: #020617; }
   </style>
 </head>
 <body>
-
   <header>
     <div class="header-inner">
       <div>
@@ -341,9 +86,7 @@
       <button type="button" class="btn-secondary" data-action="openQuickRates">Tarifas</button>
     </div>
   </header>
-
   <div id="toast-box" class="toast hidden"></div>
-
   <main>
     <!-- COTIZAR -->
     <section id="tab-cotizar">
@@ -354,7 +97,6 @@
             <span>Datos del viaje</span>
             <span id="route-live-fuel" style="font-size:11px; font-weight:700; color:#7dd3fc;">~45.7 L comb.</span>
           </div>
-
           <div class="veh-select-wrap">
             <label for="veh-dropdown">Unidad / vehículo</label>
             <select id="veh-dropdown" class="veh-select">
@@ -368,7 +110,6 @@
               <span>Guardado: <strong>$0.35/km</strong></span>
             </div>
           </div>
-
           <div class="grid-2">
             <div>
               <label for="quote-origin">Origen</label>
@@ -379,11 +120,10 @@
               <input id="quote-destination" type="text" placeholder="Ej. Barinas / El Vigía" />
             </div>
           </div>
-          <div class="grid-2 mt-2">
-            <button type="button" class="btn-sky" style="padding:10px 10px; font-size:12px; font-weight:800; min-height:42px; border-radius:10px;" data-map-mode="preview">Ver mapa</button>
-            <button type="button" class="btn-primary" style="padding:10px 10px; font-size:12px; font-weight:800; min-height:42px; border-radius:10px;" data-map-mode="start">Iniciar viaje</button>
+          <div class="grid-2 mt-1">
+            <button type="button" class="btn-sky" style="padding:6px 8px; font-size:11px; font-weight:700; min-height:32px; border-radius:8px;" data-map-mode="preview">Ver mapa</button>
+            <button type="button" class="btn-primary" style="padding:6px 8px; font-size:11px; font-weight:700; min-height:32px; border-radius:8px;" data-map-mode="start">Iniciar viaje</button>
           </div>
-
           <div class="grid-2 mt-2">
             <div>
               <div class="flex-between" style="margin-bottom:4px; gap:4px;">
@@ -397,7 +137,6 @@
               <input id="quote-tolls-count" type="number" min="0" step="1" value="1" />
             </div>
           </div>
-
           <div class="grid-2 mt-2">
             <div>
               <label for="quote-food-days">Comida (días)</label>
@@ -408,7 +147,6 @@
               <input id="quote-food-amount" type="number" min="0" step="1" value="0" />
             </div>
           </div>
-
           <div class="grid-2 mt-2">
             <div>
               <label for="quote-lodging-nights">Hospedaje (noches)</label>
@@ -419,7 +157,6 @@
               <input id="quote-lodging-amount" type="number" min="0" step="1" value="0" />
             </div>
           </div>
-
           <div class="grid-2 mt-2">
             <div>
               <label for="quote-helpers">Ayudantes</label>
@@ -430,7 +167,6 @@
               <input id="quote-driver-pay" type="number" min="0" step="1" value="0" />
             </div>
           </div>
-
           <div class="mt-2">
             <label>Monto al cliente</label>
             <div class="mode-pill" style="width:100%; justify-content:space-between;">
@@ -438,12 +174,14 @@
               <button type="button" id="mode-custom" style="flex:1;" data-price-mode="custom">Acordado</button>
             </div>
           </div>
-
           <div id="custom-price-box" class="hidden mt-2">
             <label for="quote-custom-price">Precio acordado con el cliente ($)</label>
             <input id="quote-custom-price" type="number" min="0" step="1" value="300" />
           </div>
-
+          <div class="mt-2">
+            <label for="quote-trip-date">Fecha del flete</label>
+            <input id="quote-trip-date" type="date" />
+          </div>
           <div class="grid-2 mt-2">
             <div>
               <label for="quote-client">Cliente (opcional)</label>
@@ -469,7 +207,6 @@
               <div class="muted" style="font-size:10px;">Antes de guardar camión</div>
             </div>
           </div>
-
           <div class="item-box flex-between" style="padding:7px 10px;">
             <div>
               <label for="quote-exchange-rate" style="color:#7dd3fc; margin:0;">Tasa BCV (Bs / USD)</label>
@@ -480,7 +217,6 @@
               <button type="button" id="btn-fetch-bcv" class="btn-sky" style="padding:6px 8px; font-size:11px;" data-action="fetchBCVRate">Consultar</button>
             </div>
           </div>
-
           <div>
             <div class="row-line">
               <span id="lbl-fuel-detail">Combustible ida y vuelta</span>
@@ -511,7 +247,6 @@
               <span id="out-maint-cost" style="color:#fcd34d; font-weight:700;">-$0.00</span>
             </div>
           </div>
-
           <div class="total-box" style="align-items:center; margin-top:8px; padding-top:8px; border-top:1px solid var(--border); border-bottom:none; margin-bottom:6px; padding-bottom:2px;">
             <div>
               <div class="muted" style="color:#34d399; font-weight:800;">PRESUPUESTO AL CLIENTE</div>
@@ -521,11 +256,9 @@
               <p id="out-client-total" class="big-price" style="font-size:26px; color:#34d399;">$136.00</p>
             </div>
           </div>
-
           <div id="margin-alert" class="alert-box">
             <span id="margin-alert-text">Buen margen para el viaje.</span>
           </div>
-
           <div style="display:flex; flex-direction:column; gap:8px;">
             <button type="button" class="btn-primary wa-share-btn" style="width:100%;" data-action="sendWhatsAppQuote">Compartir por WhatsApp</button>
             <div class="grid-2">
@@ -558,7 +291,6 @@
             <div id="viajes-kpi-balance" style="font-size:15px; font-weight:800; color:#6ee7b7; margin-top:2px;">$0.00</div>
           </div>
         </div>
-
         <div id="maint-expense-form" class="hidden mt-2 item-box">
           <div class="flex-between">
             <strong id="maint-form-title" style="font-size:12px; color:#fcd34d;">Nuevo gasto de mantenimiento</strong>
@@ -577,12 +309,10 @@
           <button type="button" id="maint-submit-btn" class="btn-amber mt-2" style="width:100%;" data-action="saveMaintExpense">Guardar gasto</button>
         </div>
       </div>
-
       <div class="grid-2" style="margin-bottom:10px;">
         <button type="button" id="subtab-viajes-list" class="btn-primary" data-viajes-sub="trips">Viajes</button>
         <button type="button" id="subtab-viajes-truck" class="btn-secondary" data-viajes-sub="truck">Gastos camión</button>
       </div>
-
       <div id="viajes-view-trips">
         <div class="flex-between" style="margin-bottom:8px; flex-wrap:wrap;">
           <h2 style="margin:0; font-size:14px;">Historial de viajes</h2>
@@ -594,7 +324,6 @@
         </div>
         <div id="trips-list"></div>
       </div>
-
       <div id="viajes-view-truck" class="hidden">
         <div class="card">
           <div class="flex-between">
@@ -612,28 +341,31 @@
 
     <!-- CAJA -->
     <section id="tab-caja" class="hidden">
-      <div class="two-col-main" style="margin-bottom:10px;">
-        <div class="card">
-          <div class="muted" style="color:#34d399; font-weight:700;">GANANCIA TRAS GASTOS</div>
-          <div id="caja-gross-trips" style="font-size:19px; font-weight:900; margin-top:2px;">$0.00</div>
+      <div class="grid-3" style="margin-bottom:10px;">
+        <div class="card" style="margin:0;">
+          <div class="muted" style="color:#e2e8f0; font-weight:700;">INGRESO BRUTO TOTAL</div>
+          <div id="caja-total-billed" style="font-size:18px; font-weight:900; color:#ffffff; margin-top:2px;">$0.00</div>
         </div>
-        <div class="card">
+        <div class="card" style="margin:0;">
+          <div class="muted" style="color:#34d399; font-weight:700;">INGRESO NETO</div>
+          <div id="caja-gross-trips" style="font-size:18px; font-weight:900; color:#34d399; margin-top:2px;">$0.00</div>
+        </div>
+        <div class="card" style="margin:0;">
           <div class="muted" style="color:#fcd34d; font-weight:700;">GUARDADO CAMIÓN</div>
-          <div id="caja-maint-fund" style="font-size:19px; font-weight:900; margin-top:2px;">$0.00</div>
+          <div id="caja-maint-fund" style="font-size:18px; font-weight:900; color:#fcd34d; margin-top:2px;">$0.00</div>
         </div>
       </div>
-
       <div class="two-col-main">
         <div class="card">
           <div class="flex-between">
             <div>
-              <div class="muted" style="color:#7dd3fc; font-weight:700;">DISPONIBLE EN CAJA</div>
+              <div class="muted" style="color:#7dd3fc; font-weight:700;">EFECTIVO LIBRE PARA TI</div>
               <div id="caja-available-balance" style="font-size:22px; font-weight:900; margin-top:2px;">$0.00</div>
-              <div id="caja-adjustments-summary" class="muted">Movimientos extra: $0.00</div>
+              <div id="caja-adjustments-summary" class="muted">Movimientos extra: +$0.00</div>
+              <div id="caja-reserve-deduction-summary" class="muted" style="color:#fcd34d;">Apartado camión y taller: -$0.00</div>
             </div>
             <button type="button" class="btn-sky" data-action="toggleCajaEntryForm">Registrar mov.</button>
           </div>
-
           <div id="caja-entry-form" class="hidden mt-2 item-box">
             <div class="flex-between">
               <strong id="caja-form-title" style="font-size:12px; color:#7dd3fc;">Nuevo movimiento de caja</strong>
@@ -658,12 +390,38 @@
             </div>
             <button type="button" id="caja-submit-btn" class="btn-primary mt-2" style="width:100%;" data-action="saveCajaEntry">Guardar movimiento</button>
           </div>
-
           <div id="caja-entries-list" class="hidden mt-2"></div>
         </div>
-
         <div class="card">
-          <h2 class="card-title">Relación por viaje guardado</h2>
+          <h2 class="card-title">Relación por mes y año</h2>
+          <div class="grid-2" style="margin-bottom:8px;">
+            <div>
+              <label for="caja-month-select">Mes</label>
+              <select id="caja-month-select" class="veh-select" style="margin:0; padding:8px 28px 8px 10px; font-size:12px;">
+                <option value="all">Todos los meses</option>
+                <option value="01">Enero</option>
+                <option value="02">Febrero</option>
+                <option value="03">Marzo</option>
+                <option value="04">Abril</option>
+                <option value="05">Mayo</option>
+                <option value="06">Junio</option>
+                <option value="07">Julio</option>
+                <option value="08">Agosto</option>
+                <option value="09">Septiembre</option>
+                <option value="10">Octubre</option>
+                <option value="11">Noviembre</option>
+                <option value="12" selected>Diciembre</option>
+              </select>
+            </div>
+            <div>
+              <label for="caja-year-select">Año</label>
+              <select id="caja-year-select" class="veh-select" style="margin:0; padding:8px 28px 8px 10px; font-size:12px;">
+                <option value="2026" selected>2026</option>
+              </select>
+            </div>
+          </div>
+          <div id="caja-monthly-stats" class="grid-2" style="margin-bottom:8px;"></div>
+          <div id="caja-months-comparison" style="margin-bottom:8px;"></div>
           <div id="caja-trips-breakdown"></div>
         </div>
       </div>
@@ -681,14 +439,12 @@
           <div id="sum-profit" style="font-size:18px; font-weight:800; color:#34d399; margin-top:2px;">$0.00</div>
         </div>
       </div>
-
       <div class="two-col-main">
         <div id="settings-card" class="card">
           <div class="card-title">
             <span>Datos del vehículo y tarifas</span>
             <button type="button" class="btn-secondary" style="padding:4px 8px; font-size:10px;" data-action="resetDefaultSettings">Restaurar</button>
           </div>
-
           <div class="grid-2">
             <div>
               <label for="cfg-business">Nombre / marca</label>
@@ -755,10 +511,8 @@
               <input id="cfg-exchange-rate" type="number" min="0.01" step="0.01" />
             </div>
           </div>
-
           <button type="button" class="btn-primary mt-2" style="width:100%;" data-action="saveSettingsFromForm">Guardar cambios</button>
         </div>
-
         <div style="display:flex; flex-direction:column; gap:10px;">
           <div class="card">
             <h2 class="card-title">Datos de vehículos y respaldos</h2>
@@ -775,7 +529,6 @@
             <div id="vehicle-profiles-editor" class="grid-2"></div>
             <button type="button" class="btn-amber mt-2" style="width:100%;" data-action="saveVehicleProfilesFromForm">Guardar tarifas por vehículo</button>
           </div>
-
           <div class="card">
             <h2 class="card-title">Respaldo y descarga</h2>
             <div class="grid-2">
@@ -798,7 +551,6 @@
       </div>
     </section>
   </main>
-
   <nav class="bottom-nav" aria-label="Navegación principal">
     <div class="nav-grid">
       <button type="button" id="nav-cotizar" class="nav-btn active" data-tab="cotizar">Cotizar</button>
@@ -807,7 +559,6 @@
       <button type="button" id="nav-resumen" class="nav-btn" data-tab="resumen">Resumen</button>
     </div>
   </nav>
-
   <script>
     (function () {
       const STORAGE_KEYS = {
@@ -816,30 +567,12 @@
         maintExpenses: 'fletepro_maint_expenses_v13',
         cajaEntries: 'fletepro_caja_entries_v13'
       };
-
       const DEFAULT_VEHICLE_PROFILES = {
-        camioneta: {
-          id: 'camioneta', label: 'Camioneta',
-          rateUnder200: 1.0, rateOver200: 0.9, ratePerKm: 1.0,
-          minShortTrip: 25, kmPerLiter: 6.5, maintReservePerKm: 0.15, tollCost: 0.50
-        },
-        '350': {
-          id: '350', label: 'Camión 350',
-          rateUnder200: 1.70, rateOver200: 1.52, ratePerKm: 1.70,
-          minShortTrip: 0, kmPerLiter: 3.5, maintReservePerKm: 0.35, tollCost: 4.85
-        },
-        mediano: {
-          id: 'mediano', label: 'Camión 750+',
-          rateUnder200: 2.3, rateOver200: 2.0, ratePerKm: 2.3,
-          minShortTrip: 55, kmPerLiter: 2.6, maintReservePerKm: 0.35, tollCost: 6.50
-        },
-        gandola: {
-          id: 'gandola', label: 'Gandola',
-          rateUnder200: 3.8, rateOver200: 3.4, ratePerKm: 3.8,
-          minShortTrip: 90, kmPerLiter: 1.8, maintReservePerKm: 0.45, tollCost: 8.10
-        }
+        camioneta: { id: 'camioneta', label: 'Camioneta', rateUnder200: 1.0, rateOver200: 0.9, ratePerKm: 1.0, minShortTrip: 25, kmPerLiter: 6.5, maintReservePerKm: 0.15, tollCost: 0.50 },
+        '350': { id: '350', label: 'Camión 350', rateUnder200: 1.70, rateOver200: 1.52, ratePerKm: 1.70, minShortTrip: 0, kmPerLiter: 3.5, maintReservePerKm: 0.35, tollCost: 4.85 },
+        mediano: { id: 'mediano', label: 'Camión 750+', rateUnder200: 2.3, rateOver200: 2.0, ratePerKm: 2.3, minShortTrip: 55, kmPerLiter: 2.6, maintReservePerKm: 0.35, tollCost: 6.50 },
+        gandola: { id: 'gandola', label: 'Gandola', rateUnder200: 3.8, rateOver200: 3.4, ratePerKm: 3.8, minShortTrip: 90, kmPerLiter: 1.8, maintReservePerKm: 0.45, tollCost: 8.10 }
       };
-
       const DEFAULT_SETTINGS = {
         businessName: 'FletePro',
         vehicleType: 'Camión 350',
@@ -869,7 +602,6 @@
       function safeSetItem(key, val) {
         try { window.localStorage.setItem(key, val); } catch (e) { memoryFallback[key] = val; }
       }
-
       function loadJson(key, fallback) {
         try {
           const raw = safeGetItem(key);
@@ -892,7 +624,9 @@
       let lastQuoteCalc = null;
       let editingMaintId = null;
       let editingCajaId = null;
+      let editingTripId = null;
       let expandedTripIds = {};
+      let cajaSectionOpen = { monthsSummary: false, periodTrips: false };
 
       function saveAll() {
         safeSetItem(STORAGE_KEYS.settings, JSON.stringify(settings));
@@ -900,12 +634,10 @@
         safeSetItem(STORAGE_KEYS.maintExpenses, JSON.stringify(maintExpenses));
         safeSetItem(STORAGE_KEYS.cajaEntries, JSON.stringify(cajaEntries));
       }
-
       function money(val) {
         const n = Number.isFinite(val) ? val : 0;
         return '$' + n.toFixed(2);
       }
-
       function escapeHtml(str) {
         return String(str || '')
           .replace(/&/g, '&amp;')
@@ -913,18 +645,14 @@
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;');
       }
-
       function showToast(msg, type) {
         const box = document.getElementById('toast-box');
         if (!box) return;
         box.textContent = msg;
         box.className = type === 'error' ? 'toast error' : 'toast';
         clearTimeout(window._toastTimer);
-        window._toastTimer = setTimeout(function () {
-          box.className = 'toast hidden';
-        }, 2300);
+        window._toastTimer = setTimeout(function () { box.className = 'toast hidden'; }, 2300);
       }
-
       function getMergedVehicleProfiles() {
         const saved = settings.vehicleProfiles || {};
         const out = {};
@@ -933,13 +661,11 @@
         });
         return out;
       }
-
       function getActiveVehicleProfile() {
         const profiles = getMergedVehicleProfiles();
         const key = settings.selectedVehicleKey && profiles[settings.selectedVehicleKey] ? settings.selectedVehicleKey : '350';
         return profiles[key];
       }
-
       function syncActiveProfileFromSettings() {
         const profiles = getMergedVehicleProfiles();
         const key = settings.selectedVehicleKey && profiles[settings.selectedVehicleKey] ? settings.selectedVehicleKey : '350';
@@ -954,7 +680,6 @@
         });
         settings.vehicleProfiles = profiles;
       }
-
       function selectVehicleType(key) {
         const profiles = getMergedVehicleProfiles();
         if (!profiles[key]) return;
@@ -976,7 +701,6 @@
         recalculateQuote();
         showToast('Unidad: ' + chosen.label);
       }
-
       function renderVehicleSelectorUI() {
         const active = getActiveVehicleProfile();
         const profiles = getMergedVehicleProfiles();
@@ -986,19 +710,15 @@
             const u = Number(p.rateUnder200 != null ? p.rateUnder200 : p.ratePerKm).toFixed(2);
             const o = Number(p.rateOver200 != null ? p.rateOver200 : u).toFixed(2);
             const sel = p.id === active.id ? ' selected' : '';
-            return '<option value="' + escapeHtml(p.id) + '"' + sel + '>' +
-              escapeHtml(p.label) + ' ($' + u + '/&lt;200 · $' + o + '/&ge;200)' +
-            '</option>';
+            return '<option value="' + escapeHtml(p.id) + '"' + sel + '>' + escapeHtml(p.label) + ' ($' + u + '/&lt;200 · $' + o + '/&ge;200)' + '</option>';
           }).join('');
         }
         const summary = document.getElementById('veh-selected-summary');
         if (summary && active) {
-          summary.innerHTML =
-            '<span>Rendimiento: <strong>' + Number(active.kmPerLiter || 3.5).toFixed(1) + ' km/L</strong></span>' +
+          summary.innerHTML = '<span>Rendimiento: <strong>' + Number(active.kmPerLiter || 3.5).toFixed(1) + ' km/L</strong></span>' +
             '<span>Guardado: <strong>$' + Number(active.maintReservePerKm || 0).toFixed(2) + '/km</strong></span>';
         }
       }
-
       function renderVehicleProfilesEditor() {
         const container = document.getElementById('vehicle-profiles-editor');
         if (!container) return;
@@ -1009,15 +729,14 @@
           return '<div class="item-box" style="margin:0;">' +
             '<div style="font-weight:800; font-size:12px; margin-bottom:4px;">' + escapeHtml(p.label) + '</div>' +
             '<div class="grid-2">' +
-              '<div><label>&lt;200km ($/km)</label><input id="vp-u-' + p.id + '" type="number" min="0.05" step="0.01" value="' + u + '" /></div>' +
-              '<div><label>&ge;200km ($/km)</label><input id="vp-o-' + p.id + '" type="number" min="0.05" step="0.01" value="' + o + '" /></div>' +
-              '<div><label>Km/litro</label><input id="vp-kml-' + p.id + '" type="number" min="0.5" step="0.1" value="' + p.kmPerLiter + '" /></div>' +
-              '<div><label>Guardado $/km</label><input id="vp-maint-' + p.id + '" type="number" min="0" step="0.05" value="' + p.maintReservePerKm + '" /></div>' +
+            '<div><label>&lt;200km ($/km)</label><input id="vp-u-' + p.id + '" type="number" min="0.05" step="0.01" value="' + u + '" /></div>' +
+            '<div><label>&ge;200km ($/km)</label><input id="vp-o-' + p.id + '" type="number" min="0.05" step="0.01" value="' + o + '" /></div>' +
+            '<div><label>Km/litro</label><input id="vp-kml-' + p.id + '" type="number" min="0.5" step="0.1" value="' + p.kmPerLiter + '" /></div>' +
+            '<div><label>Guardado $/km</label><input id="vp-maint-' + p.id + '" type="number" min="0" step="0.05" value="' + p.maintReservePerKm + '" /></div>' +
             '</div>' +
-          '</div>';
+            '</div>';
         }).join('');
       }
-
       function saveVehicleProfilesFromForm() {
         const profiles = getMergedVehicleProfiles();
         Object.keys(profiles).forEach(function (k) {
@@ -1045,14 +764,12 @@
         recalculateQuote();
         showToast('Tarifas por vehículo guardadas');
       }
-
       function applyBranding() {
         const active = getActiveVehicleProfile();
         const unitLabel = (active && active.label) || settings.vehicleType || 'Camión 350';
         document.getElementById('header-business-name').textContent = settings.businessName || 'FletePro';
         document.getElementById('header-subtitle').textContent = unitLabel + ' · Salida: ' + (settings.originCity || 'Mérida');
       }
-
       function switchTab(tabName) {
         ['cotizar', 'viajes', 'caja', 'resumen'].forEach(function (t) {
           const sec = document.getElementById('tab-' + t);
@@ -1063,13 +780,8 @@
         window.scrollTo(0, 0);
         if (tabName === 'viajes') renderTripsAndMaint();
         if (tabName === 'caja') renderCaja();
-        if (tabName === 'resumen') {
-          populateSettingsForm();
-          renderSummary();
-          loadLiveJsonIntoEditor();
-        }
+        if (tabName === 'resumen') { populateSettingsForm(); renderSummary(); loadLiveJsonIntoEditor(); }
       }
-
       function openQuickRates() {
         switchTab('resumen');
         setTimeout(function () {
@@ -1077,20 +789,15 @@
           if (el) el.scrollIntoView({ behavior: 'smooth' });
         }, 60);
       }
-
       function normalizePlaceQuery(placeText) {
         const clean = String(placeText || '').trim();
         if (!clean) return '';
         return clean.toLowerCase().includes('venezuela') ? clean : clean + ', Mérida, Venezuela';
       }
-
       async function geocodePlaceCoords(placeText) {
         const primary = normalizePlaceQuery(placeText);
-        const fallback = String(placeText || '').trim().toLowerCase().includes('venezuela')
-          ? String(placeText || '').trim()
-          : String(placeText || '').trim() + ', Venezuela';
+        const fallback = String(placeText || '').trim().toLowerCase().includes('venezuela') ? String(placeText || '').trim() : String(placeText || '').trim() + ', Venezuela';
         const candidates = primary === fallback ? [primary] : [primary, fallback];
-
         for (let i = 0; i < candidates.length; i++) {
           try {
             const url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(candidates[i]);
@@ -1098,57 +805,31 @@
             if (!res.ok) continue;
             const rows = await res.json();
             if (Array.isArray(rows) && rows.length > 0 && rows[0].lat && rows[0].lon) {
-              return {
-                lat: parseFloat(rows[0].lat),
-                lon: parseFloat(rows[0].lon),
-                label: rows[0].display_name || candidates[i]
-              };
+              return { lat: parseFloat(rows[0].lat), lon: parseFloat(rows[0].lon), label: rows[0].display_name || candidates[i] };
             }
           } catch (err) {}
         }
         return null;
       }
-
       async function estimateRouteKmByCoords() {
         const originRaw = (document.getElementById('quote-origin').value || settings.originCity || 'Mérida').trim();
         const destRaw = (document.getElementById('quote-destination').value || '').trim();
         const btn = document.getElementById('btn-calc-route-km');
-
-        if (!destRaw) {
-          showToast('Escribe primero el destino para calcular por coordenadas.', 'error');
-          return;
-        }
-
+        if (!destRaw) { showToast('Escribe primero el destino para calcular por coordenadas.', 'error'); return; }
         if (btn) btn.disabled = true;
-
         try {
           const origCoords = await geocodePlaceCoords(originRaw);
           const destCoords = await geocodePlaceCoords(destRaw);
-          if (!origCoords || !destCoords) {
-            throw new Error('No se encontraron coordenadas');
-          }
-
-          const osrmUrl = 'https://router.project-osrm.org/route/v1/driving/' +
-            origCoords.lon + ',' + origCoords.lat + ';' +
-            destCoords.lon + ',' + destCoords.lat + '?overview=false';
+          if (!origCoords || !destCoords) throw new Error('No se encontraron coordenadas');
+          const osrmUrl = 'https://router.project-osrm.org/route/v1/driving/' + origCoords.lon + ',' + origCoords.lat + ';' + destCoords.lon + ',' + destCoords.lat + '?overview=false';
           const routeRes = await fetch(osrmUrl);
-          if (!routeRes.ok) {
-            throw new Error('Error consultando ruta');
-          }
+          if (!routeRes.ok) throw new Error('Error consultando ruta');
           const routeData = await routeRes.json();
-          const meters = routeData && Array.isArray(routeData.routes) && routeData.routes[0]
-            ? routeData.routes[0].distance
-            : 0;
-
-          if (!Number.isFinite(meters) || meters <= 0) {
-            throw new Error('Distancia no disponible');
-          }
-
+          const meters = routeData && Array.isArray(routeData.routes) && routeData.routes[0] ? routeData.routes[0].distance : 0;
+          if (!Number.isFinite(meters) || meters <= 0) throw new Error('Distancia no disponible');
           const kmEst = Math.max(1, Math.round(meters / 1000));
           const kmInput = document.getElementById('quote-km');
-          if (kmInput) {
-            kmInput.value = String(kmEst);
-          }
+          if (kmInput) kmInput.value = String(kmEst);
           recalculateQuote();
           showToast('Distancia estimada: ' + kmEst + ' km ida');
         } catch (err) {
@@ -1157,14 +838,10 @@
           if (btn) btn.disabled = false;
         }
       }
-
       function openRouteInGoogleMaps(mode) {
         const origin = (document.getElementById('quote-origin').value || settings.originCity || 'Mérida').trim();
         const destination = (document.getElementById('quote-destination').value || '').trim();
-        if (!destination) {
-          showToast('Escribe un destino primero.', 'error');
-          return;
-        }
+        if (!destination) { showToast('Escribe un destino primero.', 'error'); return; }
         const o = origin.toLowerCase().includes('venezuela') ? origin : origin + ', Venezuela';
         const d = destination.toLowerCase().includes('venezuela') ? destination : destination + ', Venezuela';
         const url = mode === 'start'
@@ -1172,7 +849,6 @@
           : 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(o) + '&destination=' + encodeURIComponent(d) + '&travelmode=driving';
         window.open(url, '_blank', 'noopener,noreferrer');
       }
-
       function setPriceMode(mode) {
         priceMode = mode;
         const calcBtn = document.getElementById('mode-calc');
@@ -1189,21 +865,18 @@
         }
         recalculateQuote();
       }
-
       function handleFoodCountChange() {
         const count = Math.max(0, parseInt(document.getElementById('quote-food-days').value, 10) || 0);
         const refDay = Math.max(0, parseFloat(settings.foodPerDay) || 25);
         document.getElementById('quote-food-amount').value = count === 0 ? 0 : count * refDay;
         recalculateQuote();
       }
-
       function handleLodgingCountChange() {
         const count = Math.max(0, parseInt(document.getElementById('quote-lodging-nights').value, 10) || 0);
         const refNight = Math.max(0, parseFloat(settings.lodgingPerNight) || 40);
         document.getElementById('quote-lodging-amount').value = count === 0 ? 0 : count * refNight;
         recalculateQuote();
       }
-
       function recalculateQuote() {
         const origin = (document.getElementById('quote-origin').value || settings.originCity || 'Mérida').trim();
         const destination = (document.getElementById('quote-destination').value || 'Destino').trim();
@@ -1215,28 +888,18 @@
         const foodCount = Math.max(0, parseInt(document.getElementById('quote-food-days').value, 10) || 0);
         const lodgingCount = Math.max(0, parseInt(document.getElementById('quote-lodging-nights').value, 10) || 0);
         const cargo = (document.getElementById('quote-cargo').value || '').trim();
-
         const rawFoodAmount = Math.max(0, parseFloat(document.getElementById('quote-food-amount').value) || 0);
         const rawLodgingAmount = Math.max(0, parseFloat(document.getElementById('quote-lodging-amount').value) || 0);
-
         const foodCost = foodCount === 0 && rawFoodAmount === 0 ? 0 : rawFoodAmount;
         const lodgingCost = lodgingCount === 0 && rawLodgingAmount === 0 ? 0 : rawLodgingAmount;
-
         const totalKmRoundTrip = kmOneWay * 2;
         const litersNeeded = settings.kmPerLiter > 0 ? totalKmRoundTrip / settings.kmPerLiter : 0;
-
         document.getElementById('route-live-fuel').textContent = '~' + litersNeeded.toFixed(1) + ' L comb.';
 
         const isLongRoute = kmOneWay >= 200;
-        const activeKmRate = isLongRoute
-          ? (Number(settings.rateOver200) || 1.52)
-          : (Number(settings.rateUnder200) || 1.70);
-
+        const activeKmRate = isLongRoute ? (Number(settings.rateOver200) || 1.52) : (Number(settings.rateUnder200) || 1.70);
         const rawPrice = kmOneWay * activeKmRate;
-        const calculatedPrice = (!isLongRoute && kmOneWay <= 25 && settings.minShortTrip > 0)
-          ? Math.max(settings.minShortTrip, rawPrice)
-          : rawPrice;
-
+        const calculatedPrice = (!isLongRoute && kmOneWay <= 25 && settings.minShortTrip > 0) ? Math.max(settings.minShortTrip, rawPrice) : rawPrice;
         const customPrice = Math.max(0, parseFloat(document.getElementById('quote-custom-price').value) || 0);
         const clientPrice = priceMode === 'custom' ? customPrice : calculatedPrice;
 
@@ -1251,7 +914,6 @@
         const tollsCost = tollsCount * settings.tollCost;
         const helpersCost = helpersCount * settings.helperCost * days;
         const directCosts = fuelCost + tollsCost + foodCost + lodgingCost + helpersCost + driverPay;
-
         const maintReserve = totalKmRoundTrip * (Number(settings.maintReservePerKm) || 0.35);
         const grossProfit = clientPrice - directCosts;
         const netProfit = grossProfit - maintReserve;
@@ -1260,18 +922,16 @@
         lastQuoteCalc = {
           origin: origin, destination: destination, kmOneWay: kmOneWay, totalKmRoundTrip: totalKmRoundTrip,
           tollsCount: tollsCount, helpersCount: helpersCount, days: days, lodgingNights: lodgingCount,
-          lodgingCost: lodgingCost, cargo: cargo, clientPrice: clientPrice,
-          activeKmRate: activeKmRate, isLongRoute: isLongRoute,
-          fuelCost: fuelCost, tollsCost: tollsCost, foodCost: foodCost, helpersCost: helpersCost,
-          driverCost: driverPay, maintReserve: maintReserve, grossProfit: grossProfit, netProfit: netProfit,
-          marginPct: marginPct
+          lodgingCost: lodgingCost, cargo: cargo, clientPrice: clientPrice, activeKmRate: activeKmRate,
+          isLongRoute: isLongRoute, fuelCost: fuelCost, tollsCost: tollsCost, foodCost: foodCost,
+          helpersCost: helpersCost, driverCost: driverPay, maintReserve: maintReserve,
+          grossProfit: grossProfit, netProfit: netProfit, marginPct: marginPct
         };
 
         document.getElementById('out-client-total').textContent = money(clientPrice);
         const netEl = document.getElementById('out-net-profit');
         netEl.textContent = money(netProfit);
         netEl.style.color = netProfit >= 0 ? '#10b981' : '#fb7185';
-
         document.getElementById('lbl-fuel-detail').textContent = 'Combustible (' + totalKmRoundTrip + ' km · ' + litersNeeded.toFixed(1) + ' L @ ' + settings.kmPerLiter + ' km/L)';
         document.getElementById('out-fuel-cost').textContent = '-' + money(fuelCost);
         document.getElementById('lbl-tolls-detail').textContent = 'Peajes (' + tollsCount + ' × ' + money(settings.tollCost) + ')';
@@ -1328,7 +988,6 @@
         saveAll();
         recalculateQuote();
       }
-
       function syncOriginFromQuote(val) {
         settings.originCity = String(val || '').trim() || 'Mérida';
         const cfgOrigin = document.getElementById('cfg-origin');
@@ -1337,7 +996,6 @@
         saveAll();
         recalculateQuote();
       }
-
       function syncOriginFromConfig(val) {
         settings.originCity = String(val || '').trim() || 'Mérida';
         const qOrigin = document.getElementById('quote-origin');
@@ -1346,7 +1004,6 @@
         saveAll();
         recalculateQuote();
       }
-
       function buildWhatsAppMessage() {
         if (!lastQuoteCalc) recalculateQuote();
         const q = lastQuoteCalc;
@@ -1364,25 +1021,18 @@
         ].filter(Boolean);
         return lines.join('\n');
       }
-
       function sendWhatsAppQuote() {
         const msg = buildWhatsAppMessage();
         window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
       }
-
       function copyWhatsAppQuote() {
         const text = buildWhatsAppMessage();
         if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(text).then(function () {
-            showToast('Presupuesto copiado');
-          }).catch(function () {
-            fallbackCopy(text);
-          });
+          navigator.clipboard.writeText(text).then(function () { showToast('Presupuesto copiado'); }).catch(function () { fallbackCopy(text); });
         } else {
           fallbackCopy(text);
         }
       }
-
       function fallbackCopy(text) {
         const ta = document.createElement('textarea');
         ta.value = text;
@@ -1391,14 +1041,37 @@
         try { document.execCommand('copy'); showToast('Presupuesto copiado'); } catch (e) { showToast('No se pudo copiar', 'error'); }
         document.body.removeChild(ta);
       }
-
+      function getTodayIsoDate() {
+        const nowObj = new Date();
+        return nowObj.getFullYear() + '-' + String(nowObj.getMonth() + 1).padStart(2, '0') + '-' + String(nowObj.getDate()).padStart(2, '0');
+      }
+      function formatFullDateEs(t) {
+        const iso = (t && typeof t.isoDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(t.isoDate)) ? t.isoDate : '';
+        if (iso) {
+          const parts = iso.split('-');
+          const y = parseInt(parts[0], 10);
+          const m = parseInt(parts[1], 10) - 1;
+          const d = parseInt(parts[2], 10);
+          const dt = new Date(y, m, d);
+          if (!isNaN(dt.getTime())) {
+            return dt.toLocaleDateString('es-VE', { day: '2-digit', month: 'short', year: 'numeric' });
+          }
+        }
+        return String((t && t.date) || '');
+      }
       function saveTripFromQuote() {
         if (!lastQuoteCalc) recalculateQuote();
         const q = lastQuoteCalc;
         const client = (document.getElementById('quote-client').value || '').trim();
+        const dateInputEl = document.getElementById('quote-trip-date');
+        const chosenIso = (dateInputEl && /^\d{4}-\d{2}-\d{2}$/.test(dateInputEl.value)) ? dateInputEl.value : getTodayIsoDate();
+        const dp = chosenIso.split('-');
+        const tripDateObj = new Date(parseInt(dp[0], 10), parseInt(dp[1], 10) - 1, parseInt(dp[2], 10));
+        const formattedFullDate = tripDateObj.toLocaleDateString('es-VE', { day: '2-digit', month: 'short', year: 'numeric' });
         trips.unshift({
           id: 'trip_' + Date.now(),
-          date: new Date().toLocaleDateString('es-VE', { day: '2-digit', month: 'short' }),
+          date: formattedFullDate,
+          isoDate: chosenIso,
           vehicleType: settings.vehicleType || 'Camión 350',
           origin: q.origin,
           destination: q.destination,
@@ -1421,7 +1094,6 @@
         updateNavBadge();
         showToast('Viaje a ' + q.destination + ' guardado');
       }
-
       function updateNavBadge() {
         const badge = document.getElementById('nav-trips-badge');
         if (!badge) return;
@@ -1433,7 +1105,6 @@
           badge.classList.add('hidden');
         }
       }
-
       function setTripFilter(filter) {
         tripFilter = filter;
         ['all', 'pendiente', 'pagado'].forEach(function (f) {
@@ -1442,7 +1113,6 @@
         });
         renderTripsAndMaint();
       }
-
       function setViajesSubtab(sub) {
         viajesSubtab = sub === 'truck' ? 'truck' : 'trips';
         document.getElementById('subtab-viajes-list').className = viajesSubtab === 'trips' ? 'btn-primary' : 'btn-secondary';
@@ -1451,7 +1121,82 @@
         document.getElementById('viajes-view-truck').classList.toggle('hidden', viajesSubtab !== 'truck');
         renderTripsAndMaint();
       }
+      function startEditTrip(id) {
+        const t = trips.find(function (x) { return x.id === id; });
+        if (!t) return;
+        editingTripId = id;
+        expandedTripIds[id] = true;
+        renderTripsAndMaint();
+      }
+      function cancelEditTrip() {
+        editingTripId = null;
+        renderTripsAndMaint();
+      }
+      function updateEditTripPreview(id) {
+        const prevEl = document.getElementById('edit-trip-net-preview-' + id);
+        if (!prevEl) return;
+        const price = Math.max(0, parseFloat(document.getElementById('et-price-' + id).value) || 0);
+        const fuel = Math.max(0, parseFloat(document.getElementById('et-fuel-' + id).value) || 0);
+        const tolls = Math.max(0, parseFloat(document.getElementById('et-tolls-' + id).value) || 0);
+        const food = Math.max(0, parseFloat(document.getElementById('et-food-' + id).value) || 0);
+        const lodging = Math.max(0, parseFloat(document.getElementById('et-lodging-' + id).value) || 0);
+        const helpers = Math.max(0, parseFloat(document.getElementById('et-helpers-' + id).value) || 0);
+        const driver = Math.max(0, parseFloat(document.getElementById('et-driver-' + id).value) || 0);
+        const maint = Math.max(0, parseFloat(document.getElementById('et-maint-' + id).value) || 0);
+        const net = price - (fuel + tolls + food + lodging + helpers + driver + maint);
+        prevEl.textContent = 'Neto: ' + money(net);
+        prevEl.style.color = net >= 0 ? '#34d399' : '#fb7185';
+      }
+      function saveEditedTrip(id) {
+        const t = trips.find(function (x) { return x.id === id; });
+        if (!t) return;
+        const rawIso = (document.getElementById('et-date-' + id).value || '').trim();
+        const chosenIso = /^\d{4}-\d{2}-\d{2}$/.test(rawIso) ? rawIso : (t.isoDate || getTodayIsoDate());
+        const dp = chosenIso.split('-');
+        const tripDateObj = new Date(parseInt(dp[0], 10), parseInt(dp[1], 10) - 1, parseInt(dp[2], 10));
+        const formattedFullDate = !isNaN(tripDateObj.getTime())
+          ? tripDateObj.toLocaleDateString('es-VE', { day: '2-digit', month: 'short', year: 'numeric' })
+          : (t.date || '');
 
+        const kmOneWay = Math.max(0, parseFloat(document.getElementById('et-km-' + id).value) || 0);
+        const rtInputVal = parseFloat(document.getElementById('et-rtkm-' + id).value);
+        const totalKmRoundTrip = Number.isFinite(rtInputVal) && rtInputVal >= 0 ? rtInputVal : kmOneWay * 2;
+        const clientPrice = Math.max(0, parseFloat(document.getElementById('et-price-' + id).value) || 0);
+        const fuelCost = Math.max(0, parseFloat(document.getElementById('et-fuel-' + id).value) || 0);
+        const tollsCost = Math.max(0, parseFloat(document.getElementById('et-tolls-' + id).value) || 0);
+        const foodCost = Math.max(0, parseFloat(document.getElementById('et-food-' + id).value) || 0);
+        const lodgingCost = Math.max(0, parseFloat(document.getElementById('et-lodging-' + id).value) || 0);
+        const helpersCost = Math.max(0, parseFloat(document.getElementById('et-helpers-' + id).value) || 0);
+        const driverCost = Math.max(0, parseFloat(document.getElementById('et-driver-' + id).value) || 0);
+        const maintReserve = Math.max(0, parseFloat(document.getElementById('et-maint-' + id).value) || 0);
+        const netProfit = clientPrice - (fuelCost + tollsCost + foodCost + lodgingCost + helpersCost + driverCost + maintReserve);
+
+        t.isoDate = chosenIso;
+        t.date = formattedFullDate;
+        t.status = document.getElementById('et-status-' + id).value === 'pagado' ? 'pagado' : 'pendiente';
+        t.origin = (document.getElementById('et-origin-' + id).value || t.origin || 'Mérida').trim();
+        t.destination = (document.getElementById('et-dest-' + id).value || t.destination || 'Destino').trim();
+        t.client = (document.getElementById('et-client-' + id).value || '').trim();
+        t.cargo = (document.getElementById('et-cargo-' + id).value || '').trim();
+        t.kmOneWay = kmOneWay;
+        t.totalKmRoundTrip = totalKmRoundTrip;
+        t.clientPrice = clientPrice;
+        t.fuelCost = fuelCost;
+        t.tollsCost = tollsCost;
+        t.foodCost = foodCost;
+        t.lodgingCost = lodgingCost;
+        t.helpersCost = helpersCost;
+        t.driverCost = driverCost;
+        t.maintReserve = maintReserve;
+        t.netProfit = netProfit;
+
+        editingTripId = null;
+        saveAll();
+        updateNavBadge();
+        renderTripsAndMaint();
+        renderSummary();
+        showToast('Viaje actualizado');
+      }
       function toggleTripStatus(id) {
         const t = trips.find(function (x) { return x.id === id; });
         if (!t) return;
@@ -1461,7 +1206,6 @@
         renderTripsAndMaint();
         renderSummary();
       }
-
       function deleteTrip(id) {
         trips = trips.filter(function (x) { return x.id !== id; });
         saveAll();
@@ -1470,7 +1214,6 @@
         renderSummary();
         showToast('Viaje eliminado');
       }
-
       function toggleMaintExpenseForm() {
         const form = document.getElementById('maint-expense-form');
         if (!form.classList.contains('hidden') && !editingMaintId) {
@@ -1480,7 +1223,6 @@
         resetMaintFormState();
         form.classList.remove('hidden');
       }
-
       function resetMaintFormState() {
         editingMaintId = null;
         document.getElementById('maint-desc').value = '';
@@ -1488,12 +1230,10 @@
         document.getElementById('maint-form-title').textContent = 'Nuevo gasto de mantenimiento';
         document.getElementById('maint-submit-btn').textContent = 'Guardar gasto';
       }
-
       function cancelMaintEdit() {
         resetMaintFormState();
         document.getElementById('maint-expense-form').classList.add('hidden');
       }
-
       function startEditMaintExpense(id) {
         const item = maintExpenses.find(function (e) { return e.id === id; });
         if (!item) return;
@@ -1504,7 +1244,6 @@
         document.getElementById('maint-submit-btn').textContent = 'Actualizar gasto';
         document.getElementById('maint-expense-form').classList.remove('hidden');
       }
-
       function saveMaintExpense() {
         const desc = (document.getElementById('maint-desc').value || '').trim();
         const amount = parseFloat(document.getElementById('maint-amount').value);
@@ -1530,23 +1269,27 @@
         saveAll();
         setViajesSubtab('truck');
       }
-
       function deleteMaintExpense(id) {
         maintExpenses = maintExpenses.filter(function (e) { return e.id !== id; });
         saveAll();
         renderTripsAndMaint();
         showToast('Gasto eliminado');
       }
-
+      function isTripPaid(t) {
+        return !!(t && t.status === 'pagado');
+      }
+      function getPaidTrips() {
+        return trips.filter(isTripPaid);
+      }
       function getMaintFundBalance() {
-        const acc = trips.reduce(function (s, t) { return s + (t.maintReserve || 0); }, 0);
+        const acc = getPaidTrips().reduce(function (s, t) { return s + (t.maintReserve || 0); }, 0);
         const spent = maintExpenses.reduce(function (s, e) { return s + (e.amount || 0); }, 0);
         return acc - spent;
       }
-
       function renderTripsAndMaint() {
-        const totalIncome = trips.reduce(function (s, t) { return s + (t.clientPrice || 0); }, 0);
-        const tripDirect = trips.reduce(function (s, t) {
+        const paidTrips = getPaidTrips();
+        const totalIncome = paidTrips.reduce(function (s, t) { return s + (t.clientPrice || 0); }, 0);
+        const tripDirect = paidTrips.reduce(function (s, t) {
           return s + (t.fuelCost || 0) + (t.tollsCost || 0) + (t.foodCost || 0) + (t.lodgingCost || 0) + (t.helpersCost || 0) + (t.driverCost || 0);
         }, 0);
         const truckSpent = maintExpenses.reduce(function (s, e) { return s + (e.amount || 0); }, 0);
@@ -1566,11 +1309,11 @@
             return '<div class="item-box flex-between">' +
               '<div><strong>' + escapeHtml(e.desc) + '</strong> <span class="muted">' + escapeHtml(e.date) + '</span></div>' +
               '<div class="flex-gap">' +
-                '<span style="color:#fda4af; font-weight:700;">-' + money(e.amount) + '</span>' +
-                '<button type="button" class="btn-secondary" style="padding:4px 7px; font-size:10px;" data-edit-maint="' + e.id + '">Editar</button>' +
-                '<button type="button" class="btn-danger-sm" data-del-maint="' + e.id + '">X</button>' +
+              '<span style="color:#fda4af; font-weight:700;">-' + money(e.amount) + '</span>' +
+              '<button type="button" class="btn-secondary" style="padding:4px 7px; font-size:10px;" data-edit-maint="' + e.id + '">Editar</button>' +
+              '<button type="button" class="btn-danger-sm" data-del-maint="' + e.id + '">X</button>' +
               '</div>' +
-            '</div>';
+              '</div>';
           }).join('');
         } else {
           mList.classList.add('hidden');
@@ -1586,49 +1329,92 @@
         tList.innerHTML = filtered.map(function (t) {
           const isPaid = t.status === 'pagado';
           const isExpanded = !!expandedTripIds[t.id];
+          const fullDateText = formatFullDateEs(t);
           const rtKm = t.totalKmRoundTrip != null ? t.totalKmRoundTrip : (t.kmOneWay || 0) * 2;
           const bcvRate = Number(settings.exchangeRate) || 0;
           const bsAmount = bcvRate > 0 ? ((t.clientPrice || 0) * bcvRate) : 0;
-
-          const detailHtml = isExpanded
-            ? '<div class="trip-details-panel">' +
-                '<div style="font-weight:800; color:#7dd3fc; margin-bottom:6px;">Especificación completa del flete</div>' +
-                (t.client ? '<div class="row-line"><span>Cliente</span><strong>' + escapeHtml(t.client) + '</strong></div>' : '') +
-                (t.cargo ? '<div class="row-line"><span>Carga</span><strong>' + escapeHtml(t.cargo) + '</strong></div>' : '') +
-                '<div class="row-line"><span>Recorrido</span><span>' + (t.kmOneWay || 0) + ' km ida · ' + rtKm + ' km ida y vuelta</span></div>' +
-                '<div class="row-line"><span>Combustible</span><span style="color:#fda4af;">-' + money(t.fuelCost) + '</span></div>' +
-                '<div class="row-line"><span>Peajes</span><span style="color:#fda4af;">-' + money(t.tollsCost) + '</span></div>' +
-                '<div class="row-line"><span>Comida</span><span style="color:#fda4af;">-' + money(t.foodCost) + '</span></div>' +
-                '<div class="row-line"><span>Hospedaje</span><span style="color:#fda4af;">-' + money(t.lodgingCost) + '</span></div>' +
-                ((t.helpersCost || 0) > 0 ? '<div class="row-line"><span>Ayudantes</span><span style="color:#fda4af;">-' + money(t.helpersCost) + '</span></div>' : '') +
-                ((t.driverCost || 0) > 0 ? '<div class="row-line"><span>Pago chofer</span><span style="color:#fda4af;">-' + money(t.driverCost) + '</span></div>' : '') +
-                '<div class="row-line"><span>Guardado camión</span><span style="color:#fcd34d;">-' + money(t.maintReserve) + '</span></div>' +
-                '<div class="row-line"><span>Ganancia neta</span><strong style="color:' + ((t.netProfit || 0) >= 0 ? '#34d399' : '#fb7185') + ';">' + money(t.netProfit) + '</strong></div>' +
-                (bsAmount > 0 ? '<div class="row-line"><span>Ref. en Bs (tasa ' + bcvRate.toFixed(2) + ')</span><span style="color:#7dd3fc;">Bs ' + bsAmount.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</span></div>' : '') +
-              '</div>'
-            : '';
+          const detailHtml = isExpanded ? (
+            '<div class="trip-details-panel">' +
+            '<div style="font-weight:800; color:#7dd3fc; margin-bottom:6px;">Especificación completa del flete</div>' +
+            (fullDateText ? '<div class="row-line"><span>Fecha</span><strong>' + escapeHtml(fullDateText) + '</strong></div>' : '') +
+            (t.client ? '<div class="row-line"><span>Cliente</span><strong>' + escapeHtml(t.client) + '</strong></div>' : '') +
+            (t.cargo ? '<div class="row-line"><span>Carga</span><strong>' + escapeHtml(t.cargo) + '</strong></div>' : '') +
+            '<div class="row-line"><span>Recorrido</span><span>' + (t.kmOneWay || 0) + ' km ida · ' + rtKm + ' km ida y vuelta</span></div>' +
+            '<div class="row-line"><span>Combustible</span><span style="color:#fda4af;">-' + money(t.fuelCost) + '</span></div>' +
+            '<div class="row-line"><span>Peajes</span><span style="color:#fda4af;">-' + money(t.tollsCost) + '</span></div>' +
+            '<div class="row-line"><span>Comida</span><span style="color:#fda4af;">-' + money(t.foodCost) + '</span></div>' +
+            '<div class="row-line"><span>Hospedaje</span><span style="color:#fda4af;">-' + money(t.lodgingCost) + '</span></div>' +
+            ((t.helpersCost || 0) > 0 ? '<div class="row-line"><span>Ayudantes</span><span style="color:#fda4af;">-' + money(t.helpersCost) + '</span></div>' : '') +
+            ((t.driverCost || 0) > 0 ? '<div class="row-line"><span>Pago chofer</span><span style="color:#fda4af;">-' + money(t.driverCost) + '</span></div>' : '') +
+            '<div class="row-line"><span>Guardado camión</span><span style="color:#fcd34d;">-' + money(t.maintReserve) + '</span></div>' +
+            '<div class="row-line"><span>Ganancia neta</span><strong style="color:' + ((t.netProfit || 0) >= 0 ? '#34d399' : '#fb7185') + ';">' + money(t.netProfit) + '</strong></div>' +
+            (bsAmount > 0 ? '<div class="row-line"><span>Ref. en Bs (tasa ' + bcvRate.toFixed(2) + ')</span><span style="color:#7dd3fc;">Bs ' + bsAmount.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</span></div>' : '') +
+            '</div>'
+          ) : '';
 
           return '<div class="item-box">' +
             '<div class="flex-between">' +
-              '<div>' +
-                '<strong>' + escapeHtml(t.origin) + ' → ' + escapeHtml(t.destination) + '</strong> ' +
-                '<span class="badge ' + (isPaid ? 'badge-paid' : 'badge-pending') + '">' + (isPaid ? 'Pagado' : 'Pendiente') + '</span>' +
-                '<div class="muted">' + escapeHtml(t.date) + ' · ' + escapeHtml(t.vehicleType) + ' · ' + t.kmOneWay + ' km ida' + (t.client ? ' · ' + escapeHtml(t.client) : '') + '</div>' +
-              '</div>' +
-              '<div style="text-align:right;">' +
-                '<div style="font-weight:800; font-size:14px;">' + money(t.clientPrice) + '</div>' +
-                '<div class="muted" style="color:' + (t.netProfit >= 0 ? '#34d399' : '#fb7185') + ';">Neto: ' + money(t.netProfit) + '</div>' +
-              '</div>' +
+            '<div>' +
+            '<strong>' + escapeHtml(t.origin) + ' → ' + escapeHtml(t.destination) + '</strong> ' +
+            '<span class="badge ' + (isPaid ? 'badge-paid' : 'badge-pending') + '">' + (isPaid ? 'Pagado' : 'Pendiente') + '</span>' +
+            '<div class="muted">' + escapeHtml(fullDateText) + ' · ' + escapeHtml(t.vehicleType) + ' · ' + t.kmOneWay + ' km ida' + (t.client ? ' · ' + escapeHtml(t.client) : '') + '</div>' +
+            '</div>' +
+            '<div style="text-align:right;">' +
+            '<div style="font-weight:800; font-size:14px;">' + money(t.clientPrice) + '</div>' +
+            '<div class="muted" style="color:' + (t.netProfit >= 0 ? '#34d399' : '#fb7185') + ';">Neto: ' + money(t.netProfit) + '</div>' +
+            '</div>' +
             '</div>' +
             detailHtml +
+            (editingTripId === t.id ? (function () {
+              const eIso = (t.isoDate && /^\d{4}-\d{2}-\d{2}$/.test(t.isoDate)) ? t.isoDate : getTodayIsoDate();
+              const eRtKm = t.totalKmRoundTrip != null ? t.totalKmRoundTrip : (t.kmOneWay || 0) * 2;
+              const eFuel = Number(t.fuelCost || 0).toFixed(2);
+              const eTolls = Number(t.tollsCost || 0).toFixed(2);
+              const eFood = Number(t.foodCost || 0).toFixed(2);
+              const eLodging = Number(t.lodgingCost || 0).toFixed(2);
+              const eHelpers = Number(t.helpersCost || 0).toFixed(2);
+              const eDriver = Number(t.driverCost || 0).toFixed(2);
+              const eMaint = Number(t.maintReserve || 0).toFixed(2);
+              const ePrice = Number(t.clientPrice || 0).toFixed(2);
+              const previewNet = (parseFloat(ePrice) - (parseFloat(eFuel) + parseFloat(eTolls) + parseFloat(eFood) + parseFloat(eLodging) + parseFloat(eHelpers) + parseFloat(eDriver) + parseFloat(eMaint)));
+              return '<div class="trip-details-panel" style="border-style:solid; border-color:#f59e0b; margin-top:8px;">' +
+                '<div class="flex-between" style="margin-bottom:6px;">' +
+                '<strong style="color:#fcd34d; font-size:12px;">Editar flete y gastos reales</strong>' +
+                '<span id="edit-trip-net-preview-' + t.id + '" style="font-size:12px; font-weight:800; color:' + (previewNet >= 0 ? '#34d399' : '#fb7185') + ';">Neto: ' + money(previewNet) + '</span>' +
+                '</div>' +
+                '<div class="grid-2">' +
+                '<div><label>Fecha</label><input id="et-date-' + t.id + '" type="date" value="' + escapeHtml(eIso) + '" /></div>' +
+                '<div><label>Estado</label><select id="et-status-' + t.id + '"><option value="pendiente"' + (!isPaid ? ' selected' : '') + '>Pendiente</option><option value="pagado"' + (isPaid ? ' selected' : '') + '>Pagado</option></select></div>' +
+                '<div><label>Origen</label><input id="et-origin-' + t.id + '" type="text" value="' + escapeHtml(t.origin) + '" /></div>' +
+                '<div><label>Destino</label><input id="et-dest-' + t.id + '" type="text" value="' + escapeHtml(t.destination) + '" /></div>' +
+                '<div><label>Cliente</label><input id="et-client-' + t.id + '" type="text" value="' + escapeHtml(t.client || '') + '" /></div>' +
+                '<div><label>Carga</label><input id="et-cargo-' + t.id + '" type="text" value="' + escapeHtml(t.cargo || '') + '" /></div>' +
+                '<div><label>Km ida</label><input id="et-km-' + t.id + '" type="number" min="0" step="1" value="' + Number(t.kmOneWay || 0) + '" data-edit-trip-recalc="' + t.id + '" /></div>' +
+                '<div><label>Km ida y vuelta</label><input id="et-rtkm-' + t.id + '" type="number" min="0" step="1" value="' + Number(eRtKm) + '" /></div>' +
+                '<div><label>Monto cliente ($)</label><input id="et-price-' + t.id + '" type="number" min="0" step="0.01" value="' + ePrice + '" data-edit-trip-recalc="' + t.id + '" /></div>' +
+                '<div><label>Combustible ($)</label><input id="et-fuel-' + t.id + '" type="number" min="0" step="0.01" value="' + eFuel + '" data-edit-trip-recalc="' + t.id + '" /></div>' +
+                '<div><label>Peajes ($)</label><input id="et-tolls-' + t.id + '" type="number" min="0" step="0.01" value="' + eTolls + '" data-edit-trip-recalc="' + t.id + '" /></div>' +
+                '<div><label>Comida ($)</label><input id="et-food-' + t.id + '" type="number" min="0" step="0.01" value="' + eFood + '" data-edit-trip-recalc="' + t.id + '" /></div>' +
+                '<div><label>Hospedaje ($)</label><input id="et-lodging-' + t.id + '" type="number" min="0" step="0.01" value="' + eLodging + '" data-edit-trip-recalc="' + t.id + '" /></div>' +
+                '<div><label>Ayudantes ($)</label><input id="et-helpers-' + t.id + '" type="number" min="0" step="0.01" value="' + eHelpers + '" data-edit-trip-recalc="' + t.id + '" /></div>' +
+                '<div><label>Pago chofer ($)</label><input id="et-driver-' + t.id + '" type="number" min="0" step="0.01" value="' + eDriver + '" data-edit-trip-recalc="' + t.id + '" /></div>' +
+                '<div><label>Guardado camión ($)</label><input id="et-maint-' + t.id + '" type="number" min="0" step="0.01" value="' + eMaint + '" data-edit-trip-recalc="' + t.id + '" /></div>' +
+                '</div>' +
+                '<div class="grid-2 mt-2">' +
+                '<button type="button" class="btn-primary" data-save-edit-trip="' + t.id + '">Guardar cambios</button>' +
+                '<button type="button" class="btn-secondary" data-cancel-edit-trip="' + t.id + '">Cancelar</button>' +
+                '</div>' +
+                '</div>';
+            })() : '') +
             '<div class="flex-between mt-2" style="padding-top:6px; border-top:1px solid #1e293b;">' +
-              '<button type="button" class="btn-sky" style="padding:5px 9px; font-size:11px;" data-toggle-trip-details="' + t.id + '">' + (isExpanded ? 'Ocultar detalle' : 'Ver detalle') + '</button>' +
-              '<div class="flex-gap">' +
-                '<button type="button" class="btn-secondary" style="padding:5px 8px; font-size:11px;" data-toggle-trip="' + t.id + '">' + (isPaid ? 'Pendiente' : 'Pagado') + '</button>' +
-                '<button type="button" class="btn-danger-sm" data-del-trip="' + t.id + '">Borrar</button>' +
-              '</div>' +
+            '<button type="button" class="btn-sky" style="padding:5px 9px; font-size:11px;" data-toggle-trip-details="' + t.id + '">' + (isExpanded ? 'Ocultar detalle' : 'Ver detalle') + '</button>' +
+            '<div class="flex-gap">' +
+            '<button type="button" class="btn-amber" style="padding:5px 8px; font-size:11px;" data-edit-trip="' + t.id + '">Editar</button>' +
+            '<button type="button" class="btn-secondary" style="padding:5px 8px; font-size:11px;" data-toggle-trip="' + t.id + '">' + (isPaid ? 'Pendiente' : 'Pagado') + '</button>' +
+            '<button type="button" class="btn-danger-sm" data-del-trip="' + t.id + '">Borrar</button>' +
             '</div>' +
-          '</div>';
+            '</div>' +
+            '</div>';
         }).join('');
       }
 
@@ -1636,7 +1422,6 @@
         const exp = (t.fuelCost || 0) + (t.tollsCost || 0) + (t.foodCost || 0) + (t.lodgingCost || 0) + (t.helpersCost || 0) + (t.driverCost || 0);
         return (t.clientPrice || 0) - exp;
       }
-
       function toggleCajaEntryForm() {
         const form = document.getElementById('caja-entry-form');
         if (!form.classList.contains('hidden') && !editingCajaId) {
@@ -1646,7 +1431,6 @@
         resetCajaFormState();
         form.classList.remove('hidden');
       }
-
       function resetCajaFormState() {
         editingCajaId = null;
         document.getElementById('caja-entry-type').value = 'in';
@@ -1655,12 +1439,10 @@
         document.getElementById('caja-form-title').textContent = 'Nuevo movimiento de caja';
         document.getElementById('caja-submit-btn').textContent = 'Guardar movimiento';
       }
-
       function cancelCajaEdit() {
         resetCajaFormState();
         document.getElementById('caja-entry-form').classList.add('hidden');
       }
-
       function startEditCajaEntry(id) {
         const item = cajaEntries.find(function (e) { return e.id === id; });
         if (!item) return;
@@ -1672,7 +1454,6 @@
         document.getElementById('caja-submit-btn').textContent = 'Actualizar movimiento';
         document.getElementById('caja-entry-form').classList.remove('hidden');
       }
-
       function saveCajaEntry() {
         const type = document.getElementById('caja-entry-type').value === 'out' ? 'out' : 'in';
         const desc = (document.getElementById('caja-entry-desc').value || '').trim();
@@ -1700,7 +1481,6 @@
         saveAll();
         renderCaja();
       }
-
       function deleteCajaEntry(id) {
         cajaEntries = cajaEntries.filter(function (e) { return e.id !== id; });
         saveAll();
@@ -1709,17 +1489,28 @@
       }
 
       function renderCaja() {
-        const grossTrips = trips.reduce(function (s, t) { return s + getTripGrossAfterExpenses(t); }, 0);
-        const maintFund = getMaintFundBalance();
+        const paidTrips = getPaidTrips();
+        const totalBilled = paidTrips.reduce(function (s, t) { return s + (Number(t.clientPrice) || 0); }, 0);
+        const grossTrips = paidTrips.reduce(function (s, t) { return s + getTripGrossAfterExpenses(t); }, 0);
+        const totalMaintReserved = paidTrips.reduce(function (s, t) { return s + (t.maintReserve || 0); }, 0);
+        const totalTruckSpent = maintExpenses.reduce(function (s, e) { return s + (e.amount || 0); }, 0);
+        const maintFund = totalMaintReserved - totalTruckSpent;
+        const truckDeduction = Math.max(totalMaintReserved, totalTruckSpent);
         const adj = cajaEntries.reduce(function (s, item) {
-          return item.type === 'out' ? s - (item.amount || 0) : s + (item.amount || 0);
+          const amt = Number(item.amount) || 0;
+          return item.type === 'out' ? s - amt : s + amt;
         }, 0);
-        const avail = grossTrips + adj;
+        const avail = grossTrips + adj - truckDeduction;
 
+        const availEl = document.getElementById('caja-available-balance');
+        const totalBilledEl = document.getElementById('caja-total-billed');
+        if (totalBilledEl) totalBilledEl.textContent = money(totalBilled);
         document.getElementById('caja-gross-trips').textContent = money(grossTrips);
         document.getElementById('caja-maint-fund').textContent = money(maintFund);
-        document.getElementById('caja-available-balance').textContent = money(avail);
+        availEl.textContent = money(avail);
+        availEl.style.color = avail >= 0 ? '#ffffff' : '#fb7185';
         document.getElementById('caja-adjustments-summary').textContent = 'Movimientos extra: ' + (adj >= 0 ? '+' : '-') + money(Math.abs(adj));
+        document.getElementById('caja-reserve-deduction-summary').textContent = 'Apartado camión y taller: -' + money(truckDeduction);
 
         const entriesEl = document.getElementById('caja-entries-list');
         if (cajaEntries.length > 0) {
@@ -1729,40 +1520,207 @@
             return '<div class="item-box flex-between">' +
               '<div><strong>' + escapeHtml(e.desc) + '</strong> <span class="muted">' + escapeHtml(e.date) + '</span></div>' +
               '<div class="flex-gap">' +
-                '<span style="font-weight:700; color:' + (isOut ? '#fda4af' : '#6ee7b7') + ';">' + (isOut ? '-' : '+') + money(e.amount) + '</span>' +
-                '<button type="button" class="btn-secondary" style="padding:4px 7px; font-size:10px;" data-edit-caja="' + e.id + '">Editar</button>' +
-                '<button type="button" class="btn-danger-sm" data-del-caja="' + e.id + '">X</button>' +
+              '<span style="font-weight:700; color:' + (isOut ? '#fda4af' : '#6ee7b7') + ';">' + (isOut ? '-' : '+') + money(e.amount) + '</span>' +
+              '<button type="button" class="btn-secondary" style="padding:4px 7px; font-size:10px;" data-edit-caja="' + e.id + '">Editar</button>' +
+              '<button type="button" class="btn-danger-sm" data-del-caja="' + e.id + '">X</button>' +
               '</div>' +
-            '</div>';
+              '</div>';
           }).join('');
         } else {
           entriesEl.classList.add('hidden');
           entriesEl.innerHTML = '';
         }
 
-        const breakdown = document.getElementById('caja-trips-breakdown');
-        if (trips.length === 0) {
-          breakdown.innerHTML = '<p class="muted" style="margin:0;">Aún no hay viajes guardados.</p>';
-        } else {
-          breakdown.innerHTML = trips.map(function (t) {
-            return '<div class="item-box flex-between">' +
-              '<div><strong>' + escapeHtml(t.origin) + ' → ' + escapeHtml(t.destination) + '</strong> <span class="muted">(' + escapeHtml(t.vehicleType) + ')</span></div>' +
-              '<strong style="color:#34d399;">' + money(getTripGrossAfterExpenses(t)) + '</strong>' +
-            '</div>';
-          }).join('');
+        renderCajaMonthlyReport();
+      }
+
+      const MONTH_NAMES_ES = {
+        '01': 'Enero', '02': 'Febrero', '03': 'Marzo', '04': 'Abril',
+        '05': 'Mayo', '06': 'Junio', '07': 'Julio', '08': 'Agosto',
+        '09': 'Septiembre', '10': 'Octubre', '11': 'Noviembre', '12': 'Diciembre'
+      };
+      const MONTH_SHORT_ES = {
+        'ene': '01', 'feb': '02', 'mar': '03', 'abr': '04',
+        'may': '05', 'jun': '06', 'jul': '07', 'ago': '08',
+        'sep': '09', 'sept': '09', 'oct': '10', 'nov': '11', 'dic': '12'
+      };
+
+      function getTripYearMonth(t) {
+        if (t && typeof t.isoDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(t.isoDate)) {
+          const parts = t.isoDate.split('-');
+          return { year: parts[0], month: parts[1] };
+        }
+        const raw = String((t && t.date) || '').toLowerCase();
+        const yearMatch = raw.match(/\b(202[4-9]|203\d)\b/);
+        const year = yearMatch ? yearMatch[1] : String(new Date().getFullYear());
+        let month = String(new Date().getMonth() + 1).padStart(2, '0');
+        Object.keys(MONTH_SHORT_ES).some(function (abbr) {
+          if (raw.includes(abbr)) {
+            month = MONTH_SHORT_ES[abbr];
+            return true;
+          }
+          return false;
+        });
+        return { year: year, month: month };
+      }
+
+      function syncCajaYearOptions(preferredYear) {
+        const yearSel = document.getElementById('caja-year-select');
+        if (!yearSel) return;
+        const yearsSet = new Set([String(new Date().getFullYear())]);
+        trips.forEach(function (t) {
+          const ym = getTripYearMonth(t);
+          if (ym && ym.year) yearsSet.add(ym.year);
+        });
+        const sortedYears = Array.from(yearsSet).sort().reverse();
+        const currentVal = preferredYear || yearSel.value || String(new Date().getFullYear());
+        yearSel.innerHTML = sortedYears.map(function (y) {
+          return '<option value="' + escapeHtml(y) + '"' + (y === currentVal ? ' selected' : '') + '>' + escapeHtml(y) + '</option>';
+        }).join('');
+        if (!sortedYears.includes(yearSel.value)) {
+          yearSel.value = sortedYears[0];
         }
       }
 
+      function renderCajaMonthlyReport() {
+        syncCajaYearOptions();
+        const monthSel = document.getElementById('caja-month-select');
+        const yearSel = document.getElementById('caja-year-select');
+        const statsEl = document.getElementById('caja-monthly-stats');
+        const compEl = document.getElementById('caja-months-comparison');
+        const breakdown = document.getElementById('caja-trips-breakdown');
+        if (!monthSel || !yearSel || !statsEl || !compEl || !breakdown) return;
+
+        const selectedMonth = monthSel.value || 'all';
+        const selectedYear = yearSel.value || String(new Date().getFullYear());
+
+        const yearTrips = trips.filter(function (t) {
+          return getTripYearMonth(t).year === selectedYear;
+        });
+
+        const monthTotals = {};
+        Object.keys(MONTH_NAMES_ES).forEach(function (mKey) {
+          monthTotals[mKey] = {
+            month: mKey,
+            label: MONTH_NAMES_ES[mKey],
+            count: 0,
+            paidCount: 0,
+            billed: 0,
+            afterDirect: 0,
+            netProfit: 0
+          };
+        });
+
+        yearTrips.forEach(function (t) {
+          const mKey = getTripYearMonth(t).month;
+          if (!monthTotals[mKey]) return;
+          monthTotals[mKey].count += 1;
+          if (!isTripPaid(t)) return;
+          const billed = Number(t.clientPrice) || 0;
+          const afterDirect = getTripGrossAfterExpenses(t);
+          const netP = Number.isFinite(Number(t.netProfit)) ? Number(t.netProfit) : (afterDirect - (Number(t.maintReserve) || 0));
+          monthTotals[mKey].paidCount += 1;
+          monthTotals[mKey].billed += billed;
+          monthTotals[mKey].afterDirect += afterDirect;
+          monthTotals[mKey].netProfit += netP;
+        });
+
+        const activeMonths = Object.values(monthTotals).filter(function (m) { return m.paidCount > 0; });
+        let bestMonth = null;
+        let worstMonth = null;
+        activeMonths.forEach(function (m) {
+          if (!bestMonth || m.netProfit > bestMonth.netProfit) bestMonth = m;
+          if (!worstMonth || m.netProfit < worstMonth.netProfit) worstMonth = m;
+        });
+
+        const filteredTrips = yearTrips.filter(function (t) {
+          return selectedMonth === 'all' || getTripYearMonth(t).month === selectedMonth;
+        });
+        const filteredPaidTrips = filteredTrips.filter(isTripPaid);
+
+        const periodLabel = selectedMonth === 'all'
+          ? ('Todo ' + selectedYear)
+          : ((MONTH_NAMES_ES[selectedMonth] || selectedMonth) + ' ' + selectedYear);
+        const periodNet = filteredPaidTrips.reduce(function (s, t) {
+          const afterDirect = getTripGrossAfterExpenses(t);
+          const netP = Number.isFinite(Number(t.netProfit)) ? Number(t.netProfit) : (afterDirect - (Number(t.maintReserve) || 0));
+          return s + netP;
+        }, 0);
+        const periodBilled = filteredPaidTrips.reduce(function (s, t) { return s + (Number(t.clientPrice) || 0); }, 0);
+
+        statsEl.innerHTML =
+          '<div class="item-box" style="margin:0;">' +
+          '<div class="muted" style="color:#e2e8f0; font-weight:700;">INGRESO BRUTO (' + escapeHtml(periodLabel.toUpperCase()) + ')</div>' +
+          '<div style="font-size:16px; font-weight:900; color:#ffffff; margin-top:2px;">' + money(periodBilled) + '</div>' +
+          '<div class="muted" style="color:#6ee7b7; font-weight:700; margin-top:4px;">INGRESO NETO: <span style="color:' + (periodNet >= 0 ? '#34d399' : '#fb7185') + '; font-size:14px;">' + money(periodNet) + '</span></div>' +
+          '<div class="muted">' + filteredPaidTrips.length + ' pagado(s) de ' + filteredTrips.length + '</div>' +
+          '</div>' +
+          '<div class="item-box" style="margin:0;">' +
+          '<div class="muted" style="color:#7dd3fc; font-weight:700;">COMPARATIVA ANUAL (' + escapeHtml(selectedYear) + ')</div>' +
+          (activeMonths.length > 0
+            ? '<div style="font-size:12px; font-weight:800; color:#34d399; margin-top:3px;">Mayor mes: ' + escapeHtml(bestMonth.label) + ' (' + money(bestMonth.netProfit) + ')</div>' +
+              '<div style="font-size:12px; font-weight:800; color:#fcd34d; margin-top:2px;">Menor mes: ' + escapeHtml(worstMonth.label) + ' (' + money(worstMonth.netProfit) + ')</div>'
+            : '<div class="muted" style="margin-top:4px;">Sin viajes pagados en ' + escapeHtml(selectedYear) + '.</div>') +
+          '</div>';
+
+        if (Object.values(monthTotals).some(function (m) { return m.count > 0; })) {
+          const isMonthsOpen = !!cajaSectionOpen.monthsSummary;
+          const rowsHtml = Object.values(monthTotals).map(function (m) {
+            if (m.count === 0) return '';
+            const isSelected = selectedMonth === m.month;
+            return '<div class="item-box flex-between" style="margin-bottom:5px; padding:6px 9px; ' + (isSelected ? 'border-color:#38bdf8; background:rgba(56,189,248,0.08);' : '') + '">' +
+              '<div><strong>' + escapeHtml(m.label) + '</strong> <span class="muted">(' + m.paidCount + ' pagado' + (m.paidCount === 1 ? '' : 's') + ' / ' + m.count + ' total)</span></div>' +
+              '<div style="text-align:right;">' +
+              '<div style="font-size:11px; color:#e2e8f0; font-weight:700;">Bruto: ' + money(m.billed) + '</div>' +
+              '<strong style="color:' + (m.netProfit >= 0 ? '#34d399' : '#fb7185') + ';">Neto: ' + money(m.netProfit) + '</strong>' +
+              '</div>' +
+              '</div>';
+          }).join('');
+          compEl.innerHTML =
+            '<button type="button" class="btn-secondary flex-between" style="width:100%; padding:8px 10px; font-size:12px; text-align:left;" data-toggle-caja-section="monthsSummary">' +
+            '<span>Resumen por mes en ' + escapeHtml(selectedYear) + ' (solo pagados)</span>' +
+            '<span style="color:#7dd3fc;">' + (isMonthsOpen ? '▴ Cerrar' : '▾ Abrir') + '</span>' +
+            '</button>' +
+            (isMonthsOpen ? '<div class="mt-2">' + rowsHtml + '</div>' : '');
+        } else {
+          compEl.innerHTML = '';
+        }
+
+        const isTripsOpen = !!cajaSectionOpen.periodTrips;
+        const tripsBodyHtml = filteredTrips.length === 0
+          ? '<p class="muted" style="margin:0;">No hay viajes guardados para ' + escapeHtml(periodLabel) + '.</p>'
+          : filteredTrips.map(function (t) {
+              const fullDateText = formatFullDateEs(t);
+              const paid = isTripPaid(t);
+              return '<div class="item-box flex-between">' +
+                '<div><strong>' + escapeHtml(t.origin) + ' → ' + escapeHtml(t.destination) + '</strong> ' +
+                '<span class="badge ' + (paid ? 'badge-paid' : 'badge-pending') + '">' + (paid ? 'Pagado' : 'Pendiente') + '</span> ' +
+                '<span class="muted">(' + escapeHtml(fullDateText) + ' · ' + escapeHtml(t.vehicleType) + ')</span></div>' +
+                '<div style="text-align:right;">' +
+                '<strong style="color:' + (paid ? '#ffffff' : '#fcd34d') + ';">' + (paid ? ('Bruto: ' + money(t.clientPrice)) : '$0.00') + '</strong>' +
+                '<div class="muted" style="font-size:10px; color:' + (paid ? '#34d399' : '#fcd34d') + ';">' + (paid ? ('Neto: ' + money(t.netProfit)) : ('Pendiente: ' + money(t.clientPrice))) + '</div>' +
+                '</div>' +
+                '</div>';
+            }).join('');
+
+        breakdown.innerHTML =
+          '<button type="button" class="btn-secondary flex-between" style="width:100%; padding:8px 10px; font-size:12px; text-align:left;" data-toggle-caja-section="periodTrips">' +
+          '<span>Viajes en ' + escapeHtml(periodLabel) + ' (' + filteredTrips.length + ')</span>' +
+          '<span style="color:#7dd3fc;">' + (isTripsOpen ? '▴ Cerrar' : '▾ Abrir') + '</span>' +
+          '</button>' +
+          (isTripsOpen ? '<div class="mt-2">' + tripsBodyHtml + '</div>' : '');
+      }
+
       function renderSummary() {
-        const billed = trips.reduce(function (s, t) { return s + (t.clientPrice || 0); }, 0);
-        const profit = trips.reduce(function (s, t) { return s + (t.netProfit || 0); }, 0);
+        const paidTrips = getPaidTrips();
+        const billed = paidTrips.reduce(function (s, t) { return s + (t.clientPrice || 0); }, 0);
+        const profit = paidTrips.reduce(function (s, t) { return s + (t.netProfit || 0); }, 0);
         const pending = trips.filter(function (t) { return t.status === 'pendiente'; }).reduce(function (s, t) { return s + (t.clientPrice || 0); }, 0);
         document.getElementById('sum-billed').textContent = money(billed);
         document.getElementById('sum-profit').textContent = money(profit);
         document.getElementById('sum-trips-count').textContent = String(trips.length);
         document.getElementById('sum-pending').textContent = money(pending);
       }
-
       function populateSettingsForm() {
         renderVehicleProfilesEditor();
         document.getElementById('cfg-business').value = settings.businessName;
@@ -1782,21 +1740,13 @@
         document.getElementById('cfg-driver-pay').value = settings.driverPay;
         document.getElementById('cfg-exchange-rate').value = settings.exchangeRate;
       }
-
       function saveSettingsFromForm() {
         const profiles = getMergedVehicleProfiles();
         const key = settings.selectedVehicleKey && profiles[settings.selectedVehicleKey] ? settings.selectedVehicleKey : '350';
         const newLabel = (document.getElementById('cfg-vehicle').value || profiles[key].label || 'Camión 350').trim();
         const uRate = Math.max(0.05, parseFloat(document.getElementById('cfg-rate-under200').value) || 1.70);
         const oRate = Math.max(0.05, parseFloat(document.getElementById('cfg-rate-over200').value) || 1.52);
-
-        profiles[key] = Object.assign({}, profiles[key], {
-          label: newLabel,
-          rateUnder200: uRate,
-          rateOver200: oRate,
-          ratePerKm: uRate
-        });
-
+        profiles[key] = Object.assign({}, profiles[key], { label: newLabel, rateUnder200: uRate, rateOver200: oRate, ratePerKm: uRate });
         settings = Object.assign({}, settings, {
           businessName: (document.getElementById('cfg-business').value || 'FletePro').trim(),
           vehicleType: newLabel,
@@ -1827,7 +1777,6 @@
         loadLiveJsonIntoEditor();
         showToast('Parámetros guardados');
       }
-
       function resetDefaultSettings() {
         settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
         saveAll();
@@ -1838,23 +1787,13 @@
         loadLiveJsonIntoEditor();
         showToast('Valores restaurados');
       }
-
       function getBackupObject() {
-        return {
-          version: 13,
-          exportedAt: new Date().toISOString(),
-          settings: settings,
-          trips: trips,
-          maintExpenses: maintExpenses,
-          cajaEntries: cajaEntries
-        };
+        return { version: 13, exportedAt: new Date().toISOString(), settings: settings, trips: trips, maintExpenses: maintExpenses, cajaEntries: cajaEntries };
       }
-
       function loadLiveJsonIntoEditor() {
         const ta = document.getElementById('chrome-json-editor');
         if (ta) ta.value = JSON.stringify(getBackupObject(), null, 2);
       }
-
       function applyEditorJsonChanges() {
         const ta = document.getElementById('chrome-json-editor');
         if (!ta) return;
@@ -1876,7 +1815,6 @@
           showToast('JSON inválido', 'error');
         }
       }
-
       function downloadCurrentHtmlFile() {
         const content = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
         const blob = new Blob([content], { type: 'text/html;charset=utf-8' });
@@ -1890,7 +1828,6 @@
         URL.revokeObjectURL(url);
         showToast('index.html descargado');
       }
-
       function exportBackup() {
         const blob = new Blob([JSON.stringify(getBackupObject(), null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
@@ -1903,7 +1840,6 @@
         URL.revokeObjectURL(url);
         showToast('Respaldo JSON descargado');
       }
-
       function importBackup(event) {
         const file = event.target.files && event.target.files[0];
         if (!file) return;
@@ -1932,7 +1868,6 @@
         };
         reader.readAsText(file);
       }
-
       async function fetchBCVRate() {
         const btn = document.getElementById('btn-fetch-bcv');
         const status = document.getElementById('bcv-status-text');
@@ -1948,15 +1883,9 @@
             const res = await fetch(urls[i], { cache: 'no-store' });
             if (!res.ok) continue;
             const d = await res.json();
-            if (d && typeof d.promedio === 'number' && d.promedio > 10) {
-              found = Number(d.promedio.toFixed(2));
-              break;
-            }
+            if (d && typeof d.promedio === 'number' && d.promedio > 10) { found = Number(d.promedio.toFixed(2)); break; }
             const p = d && d.monitors && d.monitors.bcv ? d.monitors.bcv.price : (d && d.price);
-            if (typeof p === 'number' && p > 10) {
-              found = Number(p.toFixed(2));
-              break;
-            }
+            if (typeof p === 'number' && p > 10) { found = Number(p.toFixed(2)); break; }
           } catch (err) {}
         }
         if (btn) btn.disabled = false;
@@ -1973,9 +1902,8 @@
 
       function bindEvents() {
         document.addEventListener('click', function (ev) {
-          const target = ev.target.closest('button, [data-action], [data-tab], [data-map-mode], [data-price-mode], [data-viajes-sub], [data-trip-filter], [data-edit-maint], [data-del-maint], [data-toggle-trip-details], [data-toggle-trip], [data-del-trip], [data-edit-caja], [data-del-caja]');
+          const target = ev.target.closest('button, [data-action], [data-tab], [data-map-mode], [data-price-mode], [data-viajes-sub], [data-trip-filter], [data-edit-maint], [data-del-maint], [data-toggle-trip-details], [data-edit-trip], [data-save-edit-trip], [data-cancel-edit-trip], [data-toggle-trip], [data-del-trip], [data-edit-caja], [data-del-caja]');
           if (!target) return;
-
           if (target.dataset.tab) { switchTab(target.dataset.tab); return; }
           if (target.dataset.mapMode) { openRouteInGoogleMaps(target.dataset.mapMode); return; }
           if (target.dataset.priceMode) { setPriceMode(target.dataset.priceMode); return; }
@@ -1983,17 +1911,20 @@
           if (target.dataset.tripFilter) { setTripFilter(target.dataset.tripFilter); return; }
           if (target.dataset.editMaint) { startEditMaintExpense(target.dataset.editMaint); return; }
           if (target.dataset.delMaint) { deleteMaintExpense(target.dataset.delMaint); return; }
-          if (target.dataset.toggleTripDetails) {
-            const tid = target.dataset.toggleTripDetails;
-            expandedTripIds[tid] = !expandedTripIds[tid];
-            renderTripsAndMaint();
-            return;
-          }
+          if (target.dataset.toggleTripDetails) { const tid = target.dataset.toggleTripDetails; expandedTripIds[tid] = !expandedTripIds[tid]; renderTripsAndMaint(); return; }
+          if (target.dataset.editTrip) { startEditTrip(target.dataset.editTrip); return; }
+          if (target.dataset.saveEditTrip) { saveEditedTrip(target.dataset.saveEditTrip); return; }
+          if (target.dataset.cancelEditTrip) { cancelEditTrip(); return; }
           if (target.dataset.toggleTrip) { toggleTripStatus(target.dataset.toggleTrip); return; }
           if (target.dataset.delTrip) { deleteTrip(target.dataset.delTrip); return; }
           if (target.dataset.editCaja) { startEditCajaEntry(target.dataset.editCaja); return; }
           if (target.dataset.delCaja) { deleteCajaEntry(target.dataset.delCaja); return; }
-
+          if (target.dataset.toggleCajaSection) {
+            const secKey = target.dataset.toggleCajaSection;
+            cajaSectionOpen[secKey] = !cajaSectionOpen[secKey];
+            renderCajaMonthlyReport();
+            return;
+          }
           const act = target.dataset.action;
           if (act === 'openQuickRates') openQuickRates();
           else if (act === 'estimateRouteKmByCoords') estimateRouteKmByCoords();
@@ -2017,44 +1948,54 @@
 
         const vehDropdown = document.getElementById('veh-dropdown');
         if (vehDropdown) {
-          vehDropdown.addEventListener('change', function (e) {
-            selectVehicleType(e.target.value);
-          });
+          vehDropdown.addEventListener('change', function (e) { selectVehicleType(e.target.value); });
         }
-
         ['quote-destination', 'quote-km', 'quote-tolls-count', 'quote-food-amount', 'quote-lodging-amount', 'quote-helpers', 'quote-driver-pay', 'quote-custom-price', 'quote-client', 'quote-cargo'].forEach(function (id) {
           const el = document.getElementById(id);
           if (el) el.addEventListener('input', recalculateQuote);
         });
-
         const foodCountEl = document.getElementById('quote-food-days');
         if (foodCountEl) foodCountEl.addEventListener('input', handleFoodCountChange);
-
         const lodgingCountEl = document.getElementById('quote-lodging-nights');
         if (lodgingCountEl) lodgingCountEl.addEventListener('input', handleLodgingCountChange);
-
         const qOrigin = document.getElementById('quote-origin');
         if (qOrigin) qOrigin.addEventListener('input', function (e) { syncOriginFromQuote(e.target.value); });
-
         const cOrigin = document.getElementById('cfg-origin');
         if (cOrigin) cOrigin.addEventListener('input', function (e) { syncOriginFromConfig(e.target.value); });
-
         const exRate = document.getElementById('quote-exchange-rate');
         if (exRate) exRate.addEventListener('input', function (e) { updateLiveExchangeRate(e.target.value); });
-
         const impInput = document.getElementById('import-json-input');
         if (impInput) impInput.addEventListener('change', importBackup);
+        const cajaMonthSel = document.getElementById('caja-month-select');
+        if (cajaMonthSel) cajaMonthSel.addEventListener('change', renderCajaMonthlyReport);
+        document.addEventListener('input', function (ev) {
+          const inp = ev.target.closest('[data-edit-trip-recalc]');
+          if (inp && inp.dataset.editTripRecalc) {
+            updateEditTripPreview(inp.dataset.editTripRecalc);
+          }
+        });
+        const cajaYearSel = document.getElementById('caja-year-select');
+        if (cajaYearSel) cajaYearSel.addEventListener('change', renderCajaMonthlyReport);
       }
 
       function initApp() {
         bindEvents();
         applyBranding();
         renderVehicleSelectorUI();
+        syncCajaYearOptions(String(new Date().getFullYear()));
+        const mSel = document.getElementById('caja-month-select');
+        if (mSel) {
+          const curM = String(new Date().getMonth() + 1).padStart(2, '0');
+          if (Array.from(mSel.options).some(function (o) { return o.value === curM; })) {
+            mSel.value = curM;
+          }
+        }
+        const dateEl = document.getElementById('quote-trip-date');
+        if (dateEl && !dateEl.value) dateEl.value = getTodayIsoDate();
         updateNavBadge();
         recalculateQuote();
         loadLiveJsonIntoEditor();
       }
-
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', initApp);
       } else {
