@@ -1,9 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>FletePro — Cotizador y Control de Fletes</title>
   <style>
     :root {
@@ -19,14 +18,23 @@
       --sky: #38bdf8;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(16, 185, 129, 0.25); }
-    html, body {
+    html {
       margin: 0;
-      padding: 0 0 92px 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      margin: 0;
+      padding: 0 0 96px 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.35;
-      touch-action: manipulation;
+      overflow-x: hidden;
+      min-height: 100vh;
     }
     header {
       position: sticky;
@@ -102,11 +110,6 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
     }
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px;
-    }
     label {
       display: block;
       font-size: 11px;
@@ -119,13 +122,51 @@
       background: #020617;
       border: 1px solid #334155;
       border-radius: 8px;
-      padding: 7px 9px;
+      padding: 8px 9px;
       color: #fff;
-      font-size: 13px;
+      font-size: 14px;
       outline: none;
     }
     input:focus, select:focus, textarea:focus {
       border-color: var(--emerald);
+    }
+    .veh-select-wrap {
+      position: relative;
+      margin-bottom: 8px;
+    }
+    .veh-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background: #020617;
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      border-radius: 10px;
+      padding: 10px 36px 10px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+    }
+    .veh-select-wrap::after {
+      content: "▾";
+      position: absolute;
+      right: 12px;
+      top: 31px;
+      color: #34d399;
+      font-size: 14px;
+      pointer-events: none;
+    }
+    .veh-meta-pill {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.09);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      font-size: 11px;
+      color: #a7f3d0;
     }
     button {
       font-family: inherit;
@@ -135,7 +176,6 @@
       font-weight: 700;
       font-size: 12px;
       padding: 8px 10px;
-      touch-action: manipulation;
     }
     .btn-primary { background: var(--emerald); color: #020617; }
     .btn-secondary { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
@@ -148,27 +188,12 @@
       padding: 5px 8px;
       font-size: 11px;
     }
-    .veh-btn {
-      background: #020617;
-      border: 1px solid #1e293b;
-      color: #cbd5e1;
-      text-align: left;
-      padding: 7px 8px;
-      border-radius: 10px;
-    }
-    .veh-btn.active {
-      background: rgba(16, 185, 129, 0.16);
-      border-color: var(--emerald);
-      color: #fff;
-    }
-    .veh-name { font-size: 12px; font-weight: 800; display: block; }
-    .veh-desc { font-size: 10px; color: var(--muted); display: block; margin-top: 1px; }
     .row-line {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 12px;
-      padding: 4px 0;
+      padding: 5px 0;
       border-bottom: 1px solid rgba(30, 41, 59, 0.7);
       gap: 8px;
     }
@@ -182,7 +207,6 @@
       border-bottom: 1px solid var(--border);
     }
     .big-price { font-size: 24px; font-weight: 900; color: #fff; margin: 1px 0 0 0; }
-    .profit-val { font-size: 18px; font-weight: 800; color: var(--emerald); margin: 1px 0 0 0; }
     .alert-box {
       border-radius: 10px;
       padding: 8px 10px;
@@ -208,32 +232,36 @@
       bottom: 0;
       left: 0;
       right: 0;
-      z-index: 30;
-      background: rgba(15, 23, 42, 0.99);
+      width: 100%;
+      z-index: 40;
+      background: #0f172a;
       border-top: 1px solid #334155;
-      padding: 8px 10px 10px 10px;
-      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.45);
+      padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px)) 10px;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.55);
     }
     .nav-grid {
       max-width: 960px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 6px;
     }
     .nav-btn {
-      background: rgba(2, 6, 23, 0.75);
-      border: 1px solid rgba(51, 65, 85, 0.65);
+      background: #020617;
+      border: 1px solid #334155;
       color: #cbd5e1;
-      padding: 11px 6px;
+      padding: 10px 4px;
       border-radius: 10px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.2px;
       min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
     }
     .nav-btn.active {
-      background: rgba(16, 185, 129, 0.2);
+      background: rgba(16, 185, 129, 0.22);
       border-color: var(--emerald);
       color: #34d399;
     }
@@ -246,9 +274,8 @@
     }
     .trip-details-panel {
       margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed #334155;
-      background: rgba(15, 23, 42, 0.75);
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px dashed #334155;
       border-radius: 8px;
       padding: 8px 10px;
       font-size: 12px;
@@ -272,7 +299,7 @@
     .toast.error { background: #be123c; }
     .badge {
       display: inline-block;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 999px;
       font-size: 10px;
       font-weight: 700;
@@ -298,7 +325,7 @@
       border-radius: 8px;
       padding: 2px;
     }
-    .mode-pill button { padding: 5px 8px; font-size: 11px; border-radius: 6px; background: transparent; color: var(--muted); }
+    .mode-pill button { padding: 6px 8px; font-size: 11px; border-radius: 6px; background: transparent; color: var(--muted); }
     .mode-pill button.active { background: var(--emerald); color: #020617; }
     .mode-pill button.active-amber { background: var(--amber); color: #020617; }
   </style>
@@ -318,7 +345,7 @@
   <div id="toast-box" class="toast hidden"></div>
 
   <main>
-    <!-- COTIZAR: DOS COLUMNAS -->
+    <!-- COTIZAR -->
     <section id="tab-cotizar">
       <div class="two-col-main">
         <!-- COLUMNA 1: DATOS DEL VIAJE -->
@@ -328,26 +355,20 @@
             <span id="route-live-fuel" style="font-size:11px; font-weight:700; color:#7dd3fc;">~45.7 L comb.</span>
           </div>
 
-          <div class="grid-4" style="margin-bottom:8px;">
-            <button type="button" id="veh-camioneta" class="veh-btn" data-veh="camioneta">
-              <span class="veh-name">Camioneta</span>
-              <span class="veh-desc">Pick-up · ~1.5 t</span>
-            </button>
-            <button type="button" id="veh-350" class="veh-btn active" data-veh="350">
-              <span class="veh-name">Camión 350</span>
-              <span class="veh-desc">$1.70/&lt;200 · $1.52/&ge;200</span>
-            </button>
-            <button type="button" id="veh-mediano" class="veh-btn" data-veh="mediano">
-              <span class="veh-name">Camión 750+</span>
-              <span class="veh-desc">Mediano · ~8–12 t</span>
-            </button>
-            <button type="button" id="veh-gandola" class="veh-btn" data-veh="gandola">
-              <span class="veh-name">Gandola</span>
-              <span class="veh-desc">Carga pesada · ~30 t</span>
-            </button>
+          <div class="veh-select-wrap">
+            <label for="veh-dropdown">Unidad / vehículo</label>
+            <select id="veh-dropdown" class="veh-select">
+              <option value="camioneta">Camioneta ($1.00/&lt;200 · $0.90/&ge;200)</option>
+              <option value="350" selected>Camión 350 ($1.70/&lt;200 · $1.52/&ge;200)</option>
+              <option value="mediano">Camión 750+ ($2.30/&lt;200 · $2.00/&ge;200)</option>
+              <option value="gandola">Gandola ($3.80/&lt;200 · $3.40/&ge;200)</option>
+            </select>
+            <div id="veh-selected-summary" class="veh-meta-pill">
+              <span>Rendimiento: <strong>3.5 km/L</strong></span>
+              <span>Guardado: <strong>$0.35/km</strong></span>
+            </div>
           </div>
 
-          <!-- ORIGEN Y DESTINO + MAPA JUSTO AL LADO -->
           <div class="grid-2">
             <div>
               <label for="quote-origin">Origen</label>
@@ -359,18 +380,17 @@
             </div>
           </div>
           <div class="grid-2 mt-2">
-            <button type="button" class="btn-sky" style="padding:10px 10px; font-size:13px; font-weight:800; min-height:42px; border-radius:10px;" data-map-mode="preview">🗺️ Ver mapa</button>
-            <button type="button" class="btn-primary" style="padding:10px 10px; font-size:13px; font-weight:800; min-height:42px; border-radius:10px; box-shadow:0 4px 14px rgba(16,185,129,0.22);" data-map-mode="start">🧭 Iniciar viaje</button>
+            <button type="button" class="btn-sky" style="padding:10px 10px; font-size:12px; font-weight:800; min-height:42px; border-radius:10px;" data-map-mode="preview">Ver mapa</button>
+            <button type="button" class="btn-primary" style="padding:10px 10px; font-size:12px; font-weight:800; min-height:42px; border-radius:10px;" data-map-mode="start">Iniciar viaje</button>
           </div>
 
           <div class="grid-2 mt-2">
             <div>
-              <div class="flex-between" style="margin-bottom:4px; gap:6px;">
+              <div class="flex-between" style="margin-bottom:4px; gap:4px;">
                 <label for="quote-km" style="margin:0;">Km ida</label>
-                <button type="button" id="btn-calc-route-km" class="btn-sky" style="padding:6px 10px; font-size:12px; font-weight:800; border-radius:8px; min-height:32px; white-space:nowrap;" data-action="estimateRouteKmByCoords">📍 Auto km</button>
+                <button type="button" id="btn-calc-route-km" class="btn-sky" style="padding:4px 8px; font-size:11px; font-weight:800; border-radius:7px;" data-action="estimateRouteKmByCoords">Auto km</button>
               </div>
-              <input id="quote-km" type="number" min="1" step="1" value="80" />
-              <div id="route-auto-status" class="hidden"></div>
+              <input id="quote-km" type="number" min="0" step="1" value="80" />
             </div>
             <div>
               <label for="quote-tolls-count">Peajes</label>
@@ -378,10 +398,9 @@
             </div>
           </div>
 
-          <!-- COMIDA: CANTIDAD (0, 1, 2...) Y MONTO EDITABLE (REF. 25) -->
           <div class="grid-2 mt-2">
             <div>
-              <label for="quote-food-days">Comida</label>
+              <label for="quote-food-days">Comida (días)</label>
               <input id="quote-food-days" type="number" min="0" step="1" value="0" />
             </div>
             <div>
@@ -390,10 +409,9 @@
             </div>
           </div>
 
-          <!-- HOSPEDAJE: CANTIDAD (0, 1, 2...) Y MONTO EDITABLE (REF. 40) -->
           <div class="grid-2 mt-2">
             <div>
-              <label for="quote-lodging-nights">Hospedaje</label>
+              <label for="quote-lodging-nights">Hospedaje (noches)</label>
               <input id="quote-lodging-nights" type="number" min="0" step="1" value="0" />
             </div>
             <div>
@@ -438,11 +456,11 @@
           </div>
         </div>
 
-        <!-- COLUMNA 2: DESGLOSE, GANANCIAS, PRESUPUESTO AL FINAL Y ACCIONES -->
+        <!-- COLUMNA 2: DESGLOSE, GANANCIAS, PRESUPUESTO Y ACCIONES -->
         <div class="card">
           <div class="grid-2" style="margin-bottom:8px;">
             <div class="item-box" style="margin:0; padding:8px 10px; background:rgba(16,185,129,0.08); border-color:rgba(16,185,129,0.25);">
-              <div style="font-size:11px; color:#6ee7b7; font-weight:800; letter-spacing:0.3px;">GANANCIA NETA</div>
+              <div style="font-size:11px; color:#6ee7b7; font-weight:800;">GANANCIA NETA</div>
               <p id="out-net-profit" style="font-size:22px; font-weight:900; color:#10b981; margin:2px 0 0 0; line-height:1.1;">$0.00</p>
             </div>
             <div class="item-box" style="margin:0; padding:8px 10px; background:rgba(15,23,42,0.85); border-color:rgba(16,185,129,0.22);">
@@ -459,7 +477,7 @@
             </div>
             <div class="flex-gap">
               <input id="quote-exchange-rate" type="number" min="0.01" step="0.01" value="926.36" style="width:94px; text-align:right; font-weight:800; color:#7dd3fc; padding:5px 7px;" />
-              <button type="button" id="btn-fetch-bcv" class="btn-sky" style="padding:5px 8px; font-size:11px;" data-action="fetchBCVRate">Consultar</button>
+              <button type="button" id="btn-fetch-bcv" class="btn-sky" style="padding:6px 8px; font-size:11px;" data-action="fetchBCVRate">Consultar</button>
             </div>
           </div>
 
@@ -492,12 +510,11 @@
               <span id="lbl-maint-detail">Guardado camión ($0.35)</span>
               <span id="out-maint-cost" style="color:#fcd34d; font-weight:700;">-$0.00</span>
             </div>
-
           </div>
 
           <div class="total-box" style="align-items:center; margin-top:8px; padding-top:8px; border-top:1px solid var(--border); border-bottom:none; margin-bottom:6px; padding-bottom:2px;">
             <div>
-              <div class="muted" style="color:#34d399; font-weight:800; letter-spacing:0.3px;">PRESUPUESTO AL CLIENTE</div>
+              <div class="muted" style="color:#34d399; font-weight:800;">PRESUPUESTO AL CLIENTE</div>
               <div id="out-rate-applied" class="muted" style="color:#6ee7b7;">Tramo &lt;200 km · $1.70/km ida</div>
             </div>
             <div style="text-align:right;">
@@ -782,22 +799,22 @@
     </section>
   </main>
 
-  <nav class="bottom-nav">
+  <nav class="bottom-nav" aria-label="Navegación principal">
     <div class="nav-grid">
       <button type="button" id="nav-cotizar" class="nav-btn active" data-tab="cotizar">Cotizar</button>
-      <button type="button" id="nav-viajes" class="nav-btn" data-tab="viajes">Historial <span id="nav-trips-badge" class="badge badge-paid hidden">0</span></button>
+      <button type="button" id="nav-viajes" class="nav-btn" data-tab="viajes">Viajes <span id="nav-trips-badge" class="badge badge-paid hidden">0</span></button>
       <button type="button" id="nav-caja" class="nav-btn" data-tab="caja">Caja</button>
-      <button type="button" id="nav-resumen" class="nav-btn" data-tab="resumen">Vehículo</button>
+      <button type="button" id="nav-resumen" class="nav-btn" data-tab="resumen">Resumen</button>
     </div>
   </nav>
 
   <script>
     (function () {
       const STORAGE_KEYS = {
-        settings: 'fletepro_settings_v12',
-        trips: 'fletepro_trips_v12',
-        maintExpenses: 'fletepro_maint_expenses_v12',
-        cajaEntries: 'fletepro_caja_entries_v12'
+        settings: 'fletepro_settings_v13',
+        trips: 'fletepro_trips_v13',
+        maintExpenses: 'fletepro_maint_expenses_v13',
+        cajaEntries: 'fletepro_caja_entries_v13'
       };
 
       const DEFAULT_VEHICLE_PROFILES = {
@@ -962,10 +979,24 @@
 
       function renderVehicleSelectorUI() {
         const active = getActiveVehicleProfile();
-        Object.keys(DEFAULT_VEHICLE_PROFILES).forEach(function (k) {
-          const btn = document.getElementById('veh-' + k);
-          if (btn) btn.className = k === active.id ? 'veh-btn active' : 'veh-btn';
-        });
+        const profiles = getMergedVehicleProfiles();
+        const dd = document.getElementById('veh-dropdown');
+        if (dd) {
+          dd.innerHTML = Object.values(profiles).map(function (p) {
+            const u = Number(p.rateUnder200 != null ? p.rateUnder200 : p.ratePerKm).toFixed(2);
+            const o = Number(p.rateOver200 != null ? p.rateOver200 : u).toFixed(2);
+            const sel = p.id === active.id ? ' selected' : '';
+            return '<option value="' + escapeHtml(p.id) + '"' + sel + '>' +
+              escapeHtml(p.label) + ' ($' + u + '/&lt;200 · $' + o + '/&ge;200)' +
+            '</option>';
+          }).join('');
+        }
+        const summary = document.getElementById('veh-selected-summary');
+        if (summary && active) {
+          summary.innerHTML =
+            '<span>Rendimiento: <strong>' + Number(active.kmPerLiter || 3.5).toFixed(1) + ' km/L</strong></span>' +
+            '<span>Guardado: <strong>$' + Number(active.maintReservePerKm || 0).toFixed(2) + '/km</strong></span>';
+        }
       }
 
       function renderVehicleProfilesEditor() {
@@ -1063,9 +1094,7 @@
         for (let i = 0; i < candidates.length; i++) {
           try {
             const url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(candidates[i]);
-            const res = await fetch(url, {
-              headers: { 'Accept': 'application/json' }
-            });
+            const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
             if (!res.ok) continue;
             const rows = await res.json();
             if (Array.isArray(rows) && rows.length > 0 && rows[0].lat && rows[0].lon) {
@@ -1084,16 +1113,13 @@
         const originRaw = (document.getElementById('quote-origin').value || settings.originCity || 'Mérida').trim();
         const destRaw = (document.getElementById('quote-destination').value || '').trim();
         const btn = document.getElementById('btn-calc-route-km');
-        const statusEl = document.getElementById('route-auto-status');
 
         if (!destRaw) {
           showToast('Escribe primero el destino para calcular por coordenadas.', 'error');
-          if (statusEl) statusEl.textContent = '';
           return;
         }
 
         if (btn) btn.disabled = true;
-        if (statusEl) statusEl.textContent = '';
 
         try {
           const origCoords = await geocodePlaceCoords(originRaw);
@@ -1102,7 +1128,6 @@
             throw new Error('No se encontraron coordenadas');
           }
 
-          if (statusEl) statusEl.textContent = '';
           const osrmUrl = 'https://router.project-osrm.org/route/v1/driving/' +
             origCoords.lon + ',' + origCoords.lat + ';' +
             destCoords.lon + ',' + destCoords.lat + '?overview=false';
@@ -1125,11 +1150,8 @@
             kmInput.value = String(kmEst);
           }
           recalculateQuote();
-
-          if (statusEl) { statusEl.textContent = ''; }
-          showToast('Distancia estimada: ' + kmEst + ' km ida (puedes editarla)');
+          showToast('Distancia estimada: ' + kmEst + ' km ida');
         } catch (err) {
-          if (statusEl) statusEl.textContent = '';
           showToast('No se pudo calcular automáticamente, edita los km manual.', 'error');
         } finally {
           if (btn) btn.disabled = false;
@@ -1168,8 +1190,6 @@
         recalculateQuote();
       }
 
-      // Cuando cambia la cantidad en Comida (0, 1, 2...):
-      // si es 0 -> monto 0; si es > 0 -> cantidad * referencia comida/día (25)
       function handleFoodCountChange() {
         const count = Math.max(0, parseInt(document.getElementById('quote-food-days').value, 10) || 0);
         const refDay = Math.max(0, parseFloat(settings.foodPerDay) || 25);
@@ -1177,8 +1197,6 @@
         recalculateQuote();
       }
 
-      // Cuando cambia la cantidad en Hospedaje (0, 1, 2...):
-      // si es 0 -> monto 0; si es > 0 -> cantidad * referencia hospedaje/noche (40)
       function handleLodgingCountChange() {
         const count = Math.max(0, parseInt(document.getElementById('quote-lodging-nights').value, 10) || 0);
         const refNight = Math.max(0, parseFloat(settings.lodgingPerNight) || 40);
@@ -1201,7 +1219,6 @@
         const rawFoodAmount = Math.max(0, parseFloat(document.getElementById('quote-food-amount').value) || 0);
         const rawLodgingAmount = Math.max(0, parseFloat(document.getElementById('quote-lodging-amount').value) || 0);
 
-        // Si cantidad es 0 y no se ha editado monto, es 0; si se editó el monto directo (ej. 20), toma ese monto
         const foodCost = foodCount === 0 && rawFoodAmount === 0 ? 0 : rawFoodAmount;
         const lodgingCost = lodgingCount === 0 && rawLodgingAmount === 0 ? 0 : rawLodgingAmount;
 
@@ -1210,7 +1227,6 @@
 
         document.getElementById('route-live-fuel').textContent = '~' + litersNeeded.toFixed(1) + ' L comb.';
 
-        // Regla de km de ida: < 200 km -> rateUnder200 ($1.70); >= 200 km -> rateOver200 ($1.52)
         const isLongRoute = kmOneWay >= 200;
         const activeKmRate = isLongRoute
           ? (Number(settings.rateOver200) || 1.52)
@@ -1236,7 +1252,6 @@
         const helpersCost = helpersCount * settings.helperCost * days;
         const directCosts = fuelCost + tollsCost + foodCost + lodgingCost + helpersCost + driverPay;
 
-        // Lo que se le guarda al camión ($0.35 por km por defecto)
         const maintReserve = totalKmRoundTrip * (Number(settings.maintReservePerKm) || 0.35);
         const grossProfit = clientPrice - directCosts;
         const netProfit = grossProfit - maintReserve;
@@ -1826,7 +1841,7 @@
 
       function getBackupObject() {
         return {
-          version: 12,
+          version: 13,
           exportedAt: new Date().toISOString(),
           settings: settings,
           trips: trips,
@@ -1958,11 +1973,10 @@
 
       function bindEvents() {
         document.addEventListener('click', function (ev) {
-          const target = ev.target.closest('button, [data-action], [data-tab], [data-veh], [data-map-mode], [data-price-mode], [data-viajes-sub], [data-trip-filter], [data-edit-maint], [data-del-maint], [data-toggle-trip-details], [data-toggle-trip], [data-del-trip], [data-edit-caja], [data-del-caja]');
+          const target = ev.target.closest('button, [data-action], [data-tab], [data-map-mode], [data-price-mode], [data-viajes-sub], [data-trip-filter], [data-edit-maint], [data-del-maint], [data-toggle-trip-details], [data-toggle-trip], [data-del-trip], [data-edit-caja], [data-del-caja]');
           if (!target) return;
 
           if (target.dataset.tab) { switchTab(target.dataset.tab); return; }
-          if (target.dataset.veh) { selectVehicleType(target.dataset.veh); return; }
           if (target.dataset.mapMode) { openRouteInGoogleMaps(target.dataset.mapMode); return; }
           if (target.dataset.priceMode) { setPriceMode(target.dataset.priceMode); return; }
           if (target.dataset.viajesSub) { setViajesSubtab(target.dataset.viajesSub); return; }
@@ -2000,6 +2014,13 @@
           else if (act === 'applyEditorJsonChanges') applyEditorJsonChanges();
           else if (act === 'downloadCurrentHtmlFile') downloadCurrentHtmlFile();
         });
+
+        const vehDropdown = document.getElementById('veh-dropdown');
+        if (vehDropdown) {
+          vehDropdown.addEventListener('change', function (e) {
+            selectVehicleType(e.target.value);
+          });
+        }
 
         ['quote-destination', 'quote-km', 'quote-tolls-count', 'quote-food-amount', 'quote-lodging-amount', 'quote-helpers', 'quote-driver-pay', 'quote-custom-price', 'quote-client', 'quote-cargo'].forEach(function (id) {
           const el = document.getElementById(id);
