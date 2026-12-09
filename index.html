@@ -314,27 +314,39 @@
         <button type="button" id="subtab-viajes-truck" class="btn-secondary" data-viajes-sub="truck">Gastos camión</button>
       </div>
       <div id="viajes-view-trips">
-        <div class="flex-between" style="margin-bottom:8px; flex-wrap:wrap;">
-          <h2 style="margin:0; font-size:14px;">Historial de viajes</h2>
-          <div class="mode-pill">
-            <button type="button" id="filter-all" class="active" data-trip-filter="all">Todos</button>
-            <button type="button" id="filter-pendiente" data-trip-filter="pendiente">Pendientes</button>
-            <button type="button" id="filter-pagado" data-trip-filter="pagado">Pagados</button>
+        <button type="button" id="toggle-viajes-trips-btn" class="btn-secondary flex-between" style="width:100%; padding:9px 11px; font-size:12px; text-align:left; margin-bottom:8px;" data-toggle-viajes-section="tripsList">
+          <span>Historial de viajes (<span id="viajes-trips-count-label">0</span>)</span>
+          <span id="viajes-trips-arrow" style="color:#7dd3fc;">▾ Abrir</span>
+        </button>
+        <div id="viajes-trips-collapsible" class="hidden">
+          <div class="flex-between" style="margin-bottom:8px; flex-wrap:wrap;">
+            <span class="muted" style="font-weight:700;">Filtrar viajes:</span>
+            <div class="mode-pill">
+              <button type="button" id="filter-all" class="active" data-trip-filter="all">Todos</button>
+              <button type="button" id="filter-pendiente" data-trip-filter="pendiente">Pendientes</button>
+              <button type="button" id="filter-pagado" data-trip-filter="pagado">Pagados</button>
+            </div>
           </div>
+          <div id="trips-list"></div>
         </div>
-        <div id="trips-list"></div>
       </div>
       <div id="viajes-view-truck" class="hidden">
-        <div class="card">
-          <div class="flex-between">
-            <div>
-              <div class="muted" style="color:#fcd34d; font-weight:700;">FONDO GUARDADO AL CAMIÓN</div>
-              <div id="maint-fund-balance" style="font-size:20px; font-weight:900; margin-top:2px;">$0.00</div>
-              <div id="truck-spent-summary" class="muted">Taller/camión: $0.00 · En rutas: $0.00</div>
+        <button type="button" id="toggle-viajes-truck-btn" class="btn-secondary flex-between" style="width:100%; padding:9px 11px; font-size:12px; text-align:left; margin-bottom:8px;" data-toggle-viajes-section="truckExpenses">
+          <span>Gastos y fondo del camión (<span id="viajes-truck-count-label">0</span>)</span>
+          <span id="viajes-truck-arrow" style="color:#fcd34d;">▾ Abrir</span>
+        </button>
+        <div id="viajes-truck-collapsible" class="hidden">
+          <div class="card">
+            <div class="flex-between">
+              <div>
+                <div class="muted" style="color:#fcd34d; font-weight:700;">FONDO GUARDADO AL CAMIÓN</div>
+                <div id="maint-fund-balance" style="font-size:20px; font-weight:900; margin-top:2px;">$0.00</div>
+                <div id="truck-spent-summary" class="muted">Taller/camión: $0.00 · En rutas: $0.00</div>
+              </div>
+              <button type="button" class="btn-amber" data-action="toggleMaintExpenseForm">+ Añadir</button>
             </div>
-            <button type="button" class="btn-amber" data-action="toggleMaintExpenseForm">+ Añadir</button>
+            <div id="maint-expenses-list" class="hidden mt-2"></div>
           </div>
-          <div id="maint-expenses-list" class="hidden mt-2"></div>
         </div>
       </div>
     </section>
@@ -627,6 +639,7 @@
       let editingTripId = null;
       let expandedTripIds = {};
       let cajaSectionOpen = { monthsSummary: false, periodTrips: false };
+      let viajesSectionOpen = { tripsList: false, truckExpenses: false };
 
       function saveAll() {
         safeSetItem(STORAGE_KEYS.settings, JSON.stringify(settings));
@@ -1302,6 +1315,22 @@
         document.getElementById('truck-spent-summary').textContent = 'Taller/camión: ' + money(truckSpent) + ' · En rutas: ' + money(tripDirect);
         document.getElementById('maint-fund-balance').textContent = money(getMaintFundBalance());
 
+        const filtered = trips.filter(function (t) { return tripFilter === 'all' || t.status === tripFilter; });
+        const tripsCountEl = document.getElementById('viajes-trips-count-label');
+        if (tripsCountEl) tripsCountEl.textContent = String(filtered.length);
+        const truckCountEl = document.getElementById('viajes-truck-count-label');
+        if (truckCountEl) truckCountEl.textContent = String(maintExpenses.length);
+
+        const tripsColl = document.getElementById('viajes-trips-collapsible');
+        const tripsArrow = document.getElementById('viajes-trips-arrow');
+        if (tripsColl) tripsColl.classList.toggle('hidden', !viajesSectionOpen.tripsList);
+        if (tripsArrow) tripsArrow.textContent = viajesSectionOpen.tripsList ? '▴ Cerrar' : '▾ Abrir';
+
+        const truckColl = document.getElementById('viajes-truck-collapsible');
+        const truckArrow = document.getElementById('viajes-truck-arrow');
+        if (truckColl) truckColl.classList.toggle('hidden', !viajesSectionOpen.truckExpenses);
+        if (truckArrow) truckArrow.textContent = viajesSectionOpen.truckExpenses ? '▴ Cerrar' : '▾ Abrir';
+
         const mList = document.getElementById('maint-expenses-list');
         if (maintExpenses.length > 0) {
           mList.classList.remove('hidden');
@@ -1321,7 +1350,6 @@
         }
 
         const tList = document.getElementById('trips-list');
-        const filtered = trips.filter(function (t) { return tripFilter === 'all' || t.status === tripFilter; });
         if (filtered.length === 0) {
           tList.innerHTML = '<div class="card"><p class="muted" style="margin:0;">No hay viajes en esta vista.</p></div>';
           return;
@@ -1919,6 +1947,12 @@
           if (target.dataset.delTrip) { deleteTrip(target.dataset.delTrip); return; }
           if (target.dataset.editCaja) { startEditCajaEntry(target.dataset.editCaja); return; }
           if (target.dataset.delCaja) { deleteCajaEntry(target.dataset.delCaja); return; }
+          if (target.dataset.toggleViajesSection) {
+            const vKey = target.dataset.toggleViajesSection;
+            viajesSectionOpen[vKey] = !viajesSectionOpen[vKey];
+            renderTripsAndMaint();
+            return;
+          }
           if (target.dataset.toggleCajaSection) {
             const secKey = target.dataset.toggleCajaSection;
             cajaSectionOpen[secKey] = !cajaSectionOpen[secKey];
