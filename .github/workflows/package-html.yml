@@ -1,0 +1,30 @@
+name: Empaquetar Flete Pro etapa 7
+
+on:
+  push:
+    branches:
+      - "mejoras/etapa7-integracion-visual-v2"
+
+permissions:
+  contents: read
+
+jobs:
+  package-html:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener código de la rama
+        uses: actions/checkout@v4
+        with:
+          ref: mejoras/etapa7-integracion-visual-v2
+      - name: Verificar HTML
+        run: |
+          test -s index.html
+          grep -q '<!DOCTYPE html>' index.html
+          grep -q 'function downloadCurrentHtmlFile' index.html
+      - name: Crear artefacto descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: flete-pro-etapa7-html
+          path: index.html
+          if-no-files-found: error
+          retention-days: 7
