@@ -136,7 +136,15 @@ function startNewTripFlow() { resetQuoteFormForNewQuote(); switchTab('cotizar');
     return sum + (Number(e.amount) || 0);
   }, 0);
   const periodWorkshopOverReserve = Math.max(0, periodTruckSpent - periodReserve);
-  const periodResultAfterWorkshop = periodNet - periodWorkshopOverReserve;
+  const periodCaja = cajaEntries.filter(function (e) {
+    const ym = getTripYearMonth(e);
+    return ym.year === selectedYear && (selectedMonth === 'all' || ym.month === selectedMonth);
+  });
+  const periodCajaAdjustments = periodCaja.reduce(function (sum, e) {
+    const amount = Number(e.amount) || 0;
+    return sum + (e.type === 'out' ? -amount : amount);
+  }, 0);
+  const periodResultAfterWorkshop = periodNet + periodCajaAdjustments - periodWorkshopOverReserve;
 
   statsEl.innerHTML =
     '<div class="item-box" style="margin:0;">' +
@@ -160,7 +168,15 @@ function startNewTripFlow() { resetQuoteFormForNewQuote(); switchTab('cotizar');
       return ym.year === selectedYear && ym.month === monthKey ? sum + (Number(e.amount) || 0) : sum;
     }, 0);
     const reserve = paid.reduce(function (sum, t) { return sum + (Number(t.maintReserve) || 0); }, 0);
-    const resultAfterWorkshop = net - Math.max(0, truckSpent - reserve);
+    const monthCaja = cajaEntries.filter(function (e) {
+      const ym = getTripYearMonth(e);
+      return ym.year === selectedYear && ym.month === monthKey;
+    });
+    const cajaAdjustments = monthCaja.reduce(function (sum, e) {
+      const amount = Number(e.amount) || 0;
+      return sum + (e.type === 'out' ? -amount : amount);
+    }, 0);
+    const resultAfterWorkshop = net + cajaAdjustments - Math.max(0, truckSpent - reserve);
     const active = selectedMonth === 'all' || selectedMonth === monthKey;
     return '<div class="item-box" style="margin:0 0 7px; padding:9px 11px; opacity:' + (active ? '1' : '.78') + ';">' +
       '<div class="flex-between" style="gap:8px; flex-wrap:wrap;">' +
